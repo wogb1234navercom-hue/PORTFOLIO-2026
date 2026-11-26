@@ -1,0 +1,2586 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#F0EFEB" />
+<!--
+  조재휴 웹 포트폴리오. 내용 출처: PROFILE.md (reference/ 이력 docx 기반)
+  디자인·모션 레퍼런스: https://pixidimworld-portfolio.vercel.app/ (Donald Imhanwa / PIXIDIMWORLD)
+  폰트·3D 모델·HDR·음악은 레퍼런스 서버 URL을 참조하고, 본인 사진·캡처는 images/ 폴더를 씁니다.
+  3D 렌더는 Three.js r181(CDN). images/ 를 캔버스에 그리므로 file:// 가 아닌 http(s)로 열어야 합니다.
+-->
+<title>조재휴 | 나의 아이디어로 AI를 활용해 제작,활용하기</title>
+<meta name="description" content="조재휴의 웹 포트폴리오. 명지대학교 산업경영공학과. 나의 아이디어로 AI를 활용해 제작,활용하기 — 대표 프로젝트 AI 타로카드, 품질관리 · 품질보증(QA/QC) 지원." />
+<meta name="keywords" content="조재휴, 포트폴리오, 산업경영공학, 명지대학교, 품질관리, 품질보증, QA, QC, AI 활용, AI 타로카드, 데이터, 통계" />
+<meta name="author" content="조재휴" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="조재휴 | 나의 아이디어로 AI를 활용해 제작,활용하기" />
+<meta property="og:description" content="AI 타로카드를 만든 산업경영공학도 조재휴의 포트폴리오. 3D 월드로 둘러보거나 한 페이지로 빠르게 보세요." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="조재휴 | 나의 아이디어로 AI를 활용해 제작,활용하기" />
+<meta name="twitter:description" content="AI 타로카드를 만든 산업경영공학도 조재휴의 포트폴리오." />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"조재휴","description":"나의 아이디어로 AI를 활용해 제작,활용하기. 품질관리 · 품질보증(QA/QC) 지원.","alumniOf":{"@type":"CollegeOrUniversity","name":"명지대학교"},"knowsAbout":["품질관리","품질보증","통계적 가설검정","생산계획 및 통제","AI 활용 제작"],"workExample":{"@type":"CreativeWork","name":"AI 타로카드","url":"https://rival-pouch-57895175.figma.site"}}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23e8e3d9'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://pixidimworld-portfolio.vercel.app" crossorigin />
+<style>
+/* ===== 진입 화면 · Creative 셸 · 마키 · 메뉴 — 원본 index.css ===== */
+:root{color-scheme:light;--page-background: #f0efeb;--primary-text: #1c1c1c;--secondary-text: #777777;background:var(--page-background);color:var(--primary-text)}
+@font-face{font-family:Anton;src:url(https://pixidimworld-portfolio.vercel.app/fonts/anton.ttf) format("truetype");font-display:swap;font-style:normal;font-weight:400}
+@font-face{font-family:Bebas Neue;src:url(https://pixidimworld-portfolio.vercel.app/fonts/bebas-neue-regular.ttf) format("truetype");font-display:swap;font-style:normal;font-weight:400}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--page-background)}
+body{min-width:320px}
+.site-loader{position:fixed;z-index:100;inset:0;display:grid;place-items:center;background:#fff;color:var(--primary-text);opacity:1;visibility:visible;transition:opacity .7s cubic-bezier(.65,0,.35,1),visibility 0s linear .7s}
+.site-loader.is-complete{opacity:0;visibility:hidden}
+.loader-tv{position:relative;width:min(38vw,440px);aspect-ratio:1}
+.loader-tv img{display:block;width:100%;height:100%;object-fit:contain}
+#loader-counter{position:absolute;top:60%;left:44%;font-family:Anton,Impact,sans-serif;font-size:clamp(38px,5vw,66px);font-weight:400;letter-spacing:-.03em;line-height:1;transform:translate(-50%,-50%);color:#000}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hero,#threejs-container,canvas{display:block;width:100vw;height:100vh}
+.hero{position:relative;overflow:hidden;background:var(--page-background)}
+.environment-backdrop{position:absolute;z-index:0;inset:-1.5%;background-position:center;background-repeat:no-repeat;background-size:cover;pointer-events:none;transform:scale(1.025);animation:environment-wind 30s ease-in-out infinite alternate;will-change:transform}
+@keyframes environment-wind{0%{transform:translate3d(-.35%,.08%,0) scale(1.025)}
+to{transform:translate3d(.35%,-.12%,0) scale(1.025)}}
+.menu-toggle{--menu-line-width: clamp(34px, 5vw, 72px);position:absolute;z-index:6;top:calc(clamp(16px,2.2vw,34px) - 18px);left:clamp(14px,2.2vw,34px);width:max(44px,var(--menu-line-width));height:44px;padding:0;border:0;background:transparent;cursor:pointer}
+.menu-toggle:before,.menu-toggle:after{content:"";position:absolute;left:0;width:var(--menu-line-width);height:2.5px;background:#1c1c1cf2;pointer-events:none}
+.menu-toggle:before{top:18px}
+.menu-toggle:after{top:26px}
+.menu-toggle:focus-visible{outline:1px solid var(--primary-text);outline-offset:4px}
+.music-indicator{position:absolute;z-index:6;top:clamp(12px,1.6vw,24px);right:clamp(14px,2.2vw,34px);display:flex;align-items:center;justify-content:center;gap:4px;width:48px;height:48px;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:#ffffff52;-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);box-shadow:0 3px 12px #0000000f,inset 0 1px #fffc;pointer-events:none}
+.music-indicator__strings{width:32px;height:32px;overflow:visible}
+.music-indicator__string{fill:none;stroke:var(--primary-text);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.cv-toggle{position:fixed;z-index:91;top:clamp(12px,1.6vw,24px);right:calc(clamp(14px,2.2vw,34px) + 58px);width:48px;height:48px;padding:0;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:#ffffff6b;color:var(--primary-text);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);box-shadow:0 3px 12px #0000000f,inset 0 1px #fffc;font:700 13px/1 Arial,sans-serif;letter-spacing:.04em;cursor:pointer}
+.cv-toggle:hover{background:#ffffffb3}
+.cv-toggle:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+.glass-menu{position:fixed;inset:auto;top:calc(clamp(16px,2.2vw,34px) + 34px);left:clamp(14px,2.2vw,34px);isolation:isolate;width:min(340px,calc(100vw - 40px));height:fit-content;max-height:calc(100dvh - clamp(16px,2.2vw,34px) - 54px);margin:0;padding:36px 22px 20px;border:1px solid rgba(255,255,255,.6);border-radius:28px;background:transparent;color:#1c1c1c;box-shadow:0 12px 36px #00000024,inset 0 1px #fffc,inset 0 -1px #ffffff38}
+.glass-menu::backdrop{background:#0000000a}
+.glass-menu__surface{position:absolute;z-index:-1;inset:0;border-radius:inherit;background:#edf2f3;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);pointer-events:none}
+.glass-menu.has-refraction .glass-menu__surface{-webkit-backdrop-filter:url(#menu-glass-refraction) saturate(1.2);backdrop-filter:url(#menu-glass-refraction) saturate(1.2)}
+.glass-menu__item{display:block;width:100%;padding:14px 12px;border:0;border-radius:10px;background:transparent;color:inherit;font:400 28px/1 Bebas Neue,sans-serif;letter-spacing:.035em;text-align:left;text-decoration:none;cursor:pointer;transition:background-color .18s ease}
+.glass-menu__item+.glass-menu__item{border-top:1px solid rgba(255,255,255,.28)}
+.glass-menu__item:hover,.glass-menu__item:focus-visible{background:#ffffff4d}
+.glass-menu__item:focus-visible,.glass-menu__close:focus-visible,.glass-menu__back:focus-visible{outline:1px solid currentColor;outline-offset:-2px}
+.glass-menu__close,.glass-menu__back{border:0;background:transparent;color:inherit;cursor:pointer}
+.glass-menu__close{position:absolute;top:3px;right:3px;width:44px;height:36px;font:300 26px/1 Arial,sans-serif}
+.glass-menu__back{min-height:36px;padding:0 12px;font:400 14px/1 Arial,sans-serif}
+#threejs-container{position:absolute;inset:0;z-index:2;pointer-events:auto}
+canvas{outline:none}
+.designs-overlay{position:fixed;z-index:40;inset:0;overflow:hidden;background:#0e111257;backdrop-filter:blur(14px) brightness(.75);-webkit-backdrop-filter:blur(14px) brightness(.75);opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
+.designs-overlay[hidden]{display:none}
+.designs-overlay.is-open{opacity:1;visibility:visible;transition:opacity .5s ease,visibility 0s}
+.designs-overlay__close{position:absolute;z-index:3;top:clamp(18px,2.5vw,36px);right:clamp(18px,2.5vw,38px);padding:.68em .92em .58em;border:1px solid rgba(240,239,235,.54);border-radius:999px;background:#14171870;color:#f0efeb;font-family:Bebas Neue,Arial Narrow,sans-serif;font-size:clamp(12px,1vw,15px);letter-spacing:.1em;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background-color .18s ease,color .18s ease}
+.designs-overlay__close:hover,.designs-overlay__close:focus-visible{background:#f0efeb;color:#26313a;outline:none}
+.designs-overlay__loading{position:absolute;z-index:1;top:50%;left:50%;color:#f0efebb8;font-family:Bebas Neue,Arial Narrow,sans-serif;font-size:13px;letter-spacing:.16em;opacity:0;transform:translate(-50%,-50%);transition:opacity .18s ease}
+.designs-overlay[data-loading] .designs-overlay__loading{opacity:1}
+.designs-overlay__carousel{position:absolute;inset:clamp(44px,6vh,72px) 0 clamp(32px,5vh,56px)}
+.flex-carousel{position:relative;width:100%;height:100%;overflow:hidden;color:#f0efeb;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:contain;outline:none}
+.flex-carousel[data-hover=open]{cursor:zoom-in}
+.flex-carousel[data-hover=close]{cursor:zoom-out}
+.flex-carousel[data-dragging]{cursor:grabbing}
+.flex-carousel:focus-visible{box-shadow:inset 0 0 0 1px #f0efeb80}
+.flex-carousel__caption{position:absolute;z-index:2;left:0;right:0;top:calc(50% + var(--flex-carousel-half) * var(--flex-carousel-lift, 1) + 22px);display:flex;flex-direction:column;align-items:center;gap:7px;padding:0 72px;color:#f0efeb;text-align:center;pointer-events:none;opacity:0}
+.flex-carousel__caption.is-revealed{animation:flex-carousel-reveal .9s ease both}
+.flex-carousel__title{display:flex;flex-direction:column;align-items:center;max-width:100%;font-family:Bebas Neue,Arial Narrow,sans-serif;font-size:clamp(16px,1.4vw,22px);font-weight:400;letter-spacing:.055em;line-height:1.15;text-transform:uppercase;text-shadow:0 1px 16px rgba(0,0,0,.45);animation:flex-carousel-title .52s cubic-bezier(.22,1,.36,1)}
+.flex-carousel__count{display:inline-flex;align-items:center;gap:3px;font-family:Arial,sans-serif;font-size:11px;line-height:1;font-variant-numeric:tabular-nums;opacity:.62;transition:opacity .4s ease}
+.flex-carousel__count[data-hidden]{opacity:0}
+.flex-carousel__digits{display:inline-flex}
+.flex-carousel__digit{display:inline-block;height:1em;overflow:hidden}
+.flex-carousel__reel{display:flex;flex-direction:column;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.flex-carousel__reel span{height:1em}
+.flex-carousel__slash{opacity:.6}
+.flex-carousel__live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@keyframes flex-carousel-title{0%{opacity:0;transform:translateY(8px)}
+to{opacity:1;transform:translateY(0)}}
+@keyframes flex-carousel-reveal{0%{opacity:0}
+to{opacity:1}}
+.portfolio-heading{position:absolute;z-index:1;inset:0;margin:0;color:#1c1c1ce6;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;pointer-events:none}
+.heading-word{position:absolute;display:block;line-height:.82;white-space:nowrap}
+.heading-label--mobile{display:none}
+.heading-word--creative{top:clamp(54px,6.5vh,76px);left:clamp(28px,2.8vw,54px);font-size:clamp(52px,4.5vw,96px);letter-spacing:.01em}
+.heading-letter{display:inline-block;opacity:0;transform:translateY(-72%) scaleY(.82);transform-origin:center bottom}
+.hero.is-entering .heading-letter{animation:creative-letter-bounce .86s cubic-bezier(.22,.78,.32,1) both}
+.hero.is-entering .heading-letter:nth-child(1){animation-delay:90ms}
+.hero.is-entering .heading-letter:nth-child(2){animation-delay:155ms}
+.hero.is-entering .heading-letter:nth-child(3){animation-delay:.22s}
+.hero.is-entering .heading-letter:nth-child(4){animation-delay:285ms}
+.hero.is-entering .heading-letter:nth-child(5){animation-delay:.35s}
+.hero.is-entering .heading-letter:nth-child(6){animation-delay:415ms}
+.hero.is-entering .heading-letter:nth-child(7){animation-delay:.48s}
+.hero.is-entering .heading-letter:nth-child(8){animation-delay:545ms}
+.hero.is-entering .heading-letter:nth-child(9){animation-delay:.61s}
+.heading-word--developer{--developer-scale-y: 1.12;top:12.8vh;left:50%;font-size:25vw;letter-spacing:-.025em;opacity:1;transform:translate(-50%) scaleY(var(--developer-scale-y));transform-origin:top center}
+@keyframes creative-letter-bounce{0%{opacity:0;transform:translateY(-72%) scaleY(.82)}
+48%{opacity:1;transform:translateY(14%) scaleY(1.08)}
+68%{transform:translateY(-8%) scaleY(.96)}
+84%{transform:translateY(3%) scaleY(1.02)}
+to{opacity:1;transform:translateY(0) scaleY(1)}}
+@keyframes developer-rise-in{0%{transform:translate(-50%) translateY(30dvh) scaleY(var(--developer-scale-y))}
+to{transform:translate(-50%) translateY(0) scaleY(var(--developer-scale-y))}}
+.pedestal-copy{position:absolute;z-index:3;left:50%;bottom:10.2vh;width:min(60vw,720px);margin:0;padding:0;border:0;appearance:none;background:transparent;color:var(--primary-text);font-family:Bebas Neue,Arial Narrow,sans-serif;font-size:clamp(9px,.82vw,14px);font-weight:400;letter-spacing:.025em;line-height:1;text-align:center;white-space:nowrap;cursor:pointer;pointer-events:auto;transform:translate(-50%);transition:opacity .22s ease,visibility 0s linear .22s}
+.pedestal-copy:hover,.pedestal-copy:focus-visible{text-decoration:underline;text-underline-offset:.2em}
+.pedestal-copy:focus-visible{outline:1px solid var(--primary-text);outline-offset:5px}
+.pedestal-copy.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.marquee{position:absolute;z-index:4;right:0;bottom:0;left:0;overflow:hidden;border-top:1px solid var(--primary-text);border-bottom:1px solid var(--primary-text);background:var(--page-background);color:var(--primary-text);font-family:Bebas Neue,Arial Narrow,sans-serif;font-size:clamp(14px,1.8vw,30px);font-weight:400;line-height:1;white-space:nowrap}
+.marquee-track,.marquee-group{display:flex;width:max-content}
+.marquee-track{will-change:transform;animation:marquee-scroll 28s linear infinite}
+.marquee-group{flex-shrink:0}
+.marquee-group span{display:block;padding:.14em .32em .08em 0}
+@keyframes marquee-scroll{to{transform:translate(-50%)}}
+@media(prefers-reduced-motion:reduce){.environment-backdrop{animation:none}
+.heading-letter,.heading-word--developer,.hero.is-entering .heading-letter,.hero.is-entering .heading-word--developer{opacity:1;animation:none}
+.heading-letter{transform:none}
+.heading-word--developer{transform:translate(-50%) scaleY(var(--developer-scale-y))}}
+@media(max-aspect-ratio:4 / 5){html,body,.hero,#threejs-container,#threejs-container canvas{height:100dvh}
+.loader-tv{width:min(78vw,380px)}
+.designs-overlay__carousel{inset:54px 0 28px}
+.designs-overlay__close{top:14px;right:14px}
+.flex-carousel__caption{padding:0 18px}
+.flex-carousel__title{font-size:clamp(14px,4vw,18px)}
+.portfolio-heading{inset:0}
+.heading-word--creative{top:clamp(48px,7dvh,70px);left:5vw;font-size:clamp(38px,11vw,54px)}
+.heading-label--desktop{display:none}
+.heading-label--mobile{display:inline}
+.heading-word--developer{--developer-scale-y: 1.05;top:22dvh;left:50%;font-size:min(64vw,28dvh);letter-spacing:-.02em}
+.pedestal-copy{z-index:5;bottom:calc(clamp(13px,4.5vw,20px) + 12px);width:auto;padding:.58em 1em .5em;border:1px solid rgba(28,28,28,.72);background:#f0efebeb;font-size:clamp(11px,3vw,12px)}
+.marquee{font-size:clamp(13px,4.5vw,20px)}}
+@media(max-aspect-ratio:4 / 5)and (prefers-reduced-motion:no-preference){.hero.is-entering .heading-word--developer{animation:developer-rise-in 1.35s cubic-bezier(.22,1,.36,1) .38s both}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation-play-state:paused}
+.designs-overlay,.designs-overlay.is-open{transition-duration:1ms}
+.flex-carousel__caption,.flex-carousel__title{animation:none}
+.flex-carousel__reel{transition:none}}
+body:not([data-portfolio-mode=creative]) :is(.hero,#cv-toggle,#site-loader){display:none}
+body:not([data-portfolio-mode=choice]) #portfolio-entry{display:none}
+body:not([data-portfolio-mode=simple]) #simple-portfolio{display:none}
+.portfolio-entry{position:fixed;inset:0;display:grid;place-items:center;padding:32px 20px;background:#f5f4f0;color:#252924}
+.portfolio-entry__brand{position:absolute;top:clamp(25px,6vh,64px);left:0;right:0;text-align:center;font:22px Bebas Neue,sans-serif;letter-spacing:.12em}
+.portfolio-entry__content{width:min(100%,650px);text-align:center}
+.portfolio-entry__eyebrow{margin:0 0 24px;font:11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.portfolio-entry h1{margin:0 0 24px;font:400 clamp(52px,8.5vw,118px)/1.02 "Anton",sans-serif;letter-spacing:-.04em}
+.portfolio-entry__intro{max-width:370px;margin:0 auto 32px;font:15px/1.6 Arial,sans-serif;color:#62665b}
+.portfolio-entry__actions{display:grid;gap:12px;width:min(100%,340px);margin:0 auto}
+.portfolio-entry__actions button{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:57px;border:1px solid #252924;background:#252924;color:#f5f4f0;padding:14px 20px;cursor:pointer;font:18px Bebas Neue,sans-serif;letter-spacing:.05em}
+.portfolio-entry__actions button+button{background:transparent;color:#252924}
+.portfolio-entry__actions button:hover{opacity:.8}
+.portfolio-entry__note{margin:22px 0 0;font:12px/1.5 Arial,sans-serif;color:#727669}
+.portfolio-entry__status{position:absolute;bottom:22px;left:20px;right:20px;text-align:center;font:12px Arial,sans-serif}
+.portfolio-entry button:focus-visible{outline:2px solid #56734a;outline-offset:5px}
+@media(max-height:600px){.portfolio-entry__brand{top:16px}
+.portfolio-entry h1{font-size:48px}
+.portfolio-entry__eyebrow{margin-bottom:15px}
+.portfolio-entry__intro{margin-bottom:20px}}
+@media(max-height:500px){.portfolio-entry{display:block;padding-top:65px;overflow-y:auto}
+.portfolio-entry__content{margin:0 auto}
+.portfolio-entry__status{position:static;margin-top:24px}}
+/* ===== Projects 패널 · 월드 UI · 헤딩 fold — 원본 main-hKl5g03F.css ===== */
+.projects-panel{position:fixed;inset:0 auto 0 0;width:75vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#f5f4f0;color:#252924;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;font-family:Arial,sans-serif}
+.projects-panel::backdrop{background:#141d1829}
+.projects-panel__bar{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:20px;min-height:72px;padding:8px clamp(12px,3vw,56px);border-bottom:1px solid #d5d8cf;background:#f5f4f0}
+.projects-panel__bar>span{font-size:clamp(9px,.75vw,12px);letter-spacing:.12em}
+.projects-panel__close{flex:0 0 44px;width:44px;height:44px;padding:0;border:0;background:transparent;color:inherit;font:300 34px/1 Arial,sans-serif;cursor:pointer}
+.projects-panel__content{padding:clamp(24px,5vw,90px) clamp(18px,4.8vw,88px) 24px}
+.projects-eyebrow{font-size:clamp(9px,.8vw,12px);line-height:1.5;letter-spacing:.13em}
+.projects-panel__intro{padding-bottom:clamp(36px,5vw,86px)}
+.projects-panel__intro h1{margin:24px 0;font:400 clamp(42px,7.8vw,130px) / .95 "Anton",sans-serif;letter-spacing:-.035em}
+.projects-panel__intro p{max-width:440px;margin:0;font-size:clamp(14px,1.3vw,19px);line-height:1.5}
+.project-story{padding:clamp(34px,5vw,84px) 0 clamp(48px,6vw,100px);border-top:1px solid #aeb6aa}
+.project-story__heading h2{margin:20px 0 14px;font:400 clamp(32px,5vw,80px) / 1.08 "Anton",sans-serif;letter-spacing:-.025em;overflow-wrap:anywhere}
+.project-story__heading>p{margin:0 0 28px;font:400 clamp(18px,2vw,32px) / 1.3 "Bebas Neue",sans-serif}
+.project-story__copy{max-width:680px;margin:0 0 clamp(30px,4vw,64px);font-size:clamp(14px,1.1vw,17px);line-height:1.65}
+.project-story__copy p{margin:0 0 16px}
+.project-visit{display:inline-flex;align-items:center;gap:18px;margin-top:12px;padding-bottom:5px;border-bottom:1px solid currentColor;color:inherit;font-size:clamp(12px,1vw,15px);line-height:1.4;text-decoration:none}
+.project-visit:hover{opacity:.65}
+.project-image{min-width:0;margin:0 0 clamp(28px,4vw,64px)}
+.project-image :is(img,video){display:block;width:100%;height:auto}
+.project-image figcaption{margin-top:12px;color:#626a60;font-size:clamp(10px,.8vw,12px);line-height:1.5}
+.project-images--mobile-pair{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(12px,3vw,44px);width:min(100%,680px);margin:0 auto}
+.project-images--details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.project-images--single-mobile{width:min(62%,320px);margin:0 auto}
+.projects-panel__footer{padding-top:24px;border-top:1px solid #aeb6aa;font-size:10px;letter-spacing:.12em;line-height:1.5}
+.projects-panel :is(button,a):focus-visible{outline:1px solid #354c3b;outline-offset:5px}
+@media(max-width:700px){.project-images--details{grid-template-columns:1fr;gap:0}
+.projects-panel__bar{gap:6px;min-height:60px;padding-left:8px}}
+@media(min-width:701px){.projects-panel{width:25vw}}
+@media(min-width:701px){.projects-panel{container-type:inline-size}
+.projects-panel__bar{gap:10px;padding-inline:12px}
+.projects-panel__content{padding:36px clamp(18px,6cqw,32px) 24px}
+.projects-panel__intro h1{font-size:clamp(42px,13cqw,72px)}
+.project-story__heading h2{font-size:clamp(32px,10cqw,56px)}
+.project-story__heading>p{font-size:22px}
+.project-story__copy{font-size:14px}
+.project-images--details{grid-template-columns:1fr;gap:0}}
+.world-ui{position:absolute;inset:0;z-index:6;pointer-events:none}
+.world-sign-hit{position:absolute;transform:translate(-50%,-50%);width:112px;height:44px;border:0;border-radius:3px;background:transparent;cursor:pointer;pointer-events:auto;touch-action:none}
+.world-sign-hit--plank{height:28px;width:108px}
+.world-sprout-hit{width:110px;height:160px}
+.hero .heading-word--developer{--developer-scale-y: 1.32}
+.world-sign-hit--post{width:80px;height:95px}
+.world-sign-hit:focus-visible{outline:2px solid #fff7de;outline-offset:2px;background:#fff7de20}
+.world-sign-hit[hidden],.sprout-message[hidden]{display:none}
+.world-scroll-hint{position:absolute;bottom:52px;left:0;right:0;margin:0;text-align:center;color:#fff;text-shadow:0 1px 4px #152715;font:14px Bebas Neue,sans-serif;letter-spacing:.12em}
+.sprout-message{position:absolute;transform:translate(-50%,-100%);width:240px;padding:15px 17px;border:1px solid #d2c9af;background:#f5f4f0;color:#252924;box-shadow:0 5px 18px #22261d14}
+.sprout-message:after{content:"";position:absolute;top:100%;left:calc(50% - 7px);border:7px solid transparent;border-top-color:#f5f4f0}
+.sprout-message strong{font:21px Bebas Neue,sans-serif}
+.sprout-message strong span{font-size:13px;color:#63734e}
+.sprout-message p{font:13px/1.5 Arial,sans-serif;margin:8px 0 0}
+.hero .pedestal-copy{display:none}
+@media(max-aspect-ratio:4/5){.hero .heading-label--mobile{display:inline-block;transform:scaleY(2.2);transform-origin:top center}
+.hero .heading-word--developer{font-size:24.5vw;top:12.5dvh;letter-spacing:-.025em}
+.sprout-message{width:220px;padding:12px 14px}
+.world-sign-hit{width:90px}
+.world-scroll-hint{bottom:42px;font-size:12px}}
+.world-tv-back{position:absolute;z-index:9;top:92px;left:50%;transform:translate(-50%);min-height:44px;padding:9px 2px;border:0;border-bottom:1px solid currentColor;background:transparent;color:#fff9df;text-shadow:0 1px 4px #10231d;font:15px Arial,sans-serif;cursor:pointer}
+.world-tv-back[hidden]{display:none}
+.world-tv-back:focus-visible{outline:2px solid #fff9df;outline-offset:5px}
+.is-tv-focused :is(.world-sign-hit,.world-scroll-hint,.sprout-message){visibility:hidden}
+.hero.has-heading-effects .heading-word--developer{width:94vw;animation:none}
+.hero.has-heading-effects .heading-word{perspective:700px}
+.hero.has-heading-effects .heading-word:not(.is-unfolded){visibility:hidden}
+.heading-fold-segment{display:inline-block;perspective:700px}
+.heading-fold-piece{display:inline-block;transform-origin:50% 0;backface-visibility:hidden}
+.heading-fold-label{display:flex;width:max-content;transform-origin:left top;letter-spacing:-.025em}
+.heading-fold-label .heading-fold-segment{flex:none}
+.heading-fold-glyph{display:inline-block}
+@media(max-aspect-ratio:4/5){.hero.has-heading-effects .heading-word--developer{--developer-scale-y: 1}}
+/* ===== Simple 포트폴리오 — 원본 simple-portfolio-d6mbkgpB.css ===== */
+.simple-portfolio{position:fixed;inset:0;overflow:auto;overflow-x:clip;overscroll-behavior:contain;background:#f5f4f0;color:#252924;font-family:Arial,sans-serif;scroll-behavior:smooth}
+.simple-wrap{width:min(1160px,calc(100% - 80px));margin:0 auto}
+.simple-portfolio section[id]{scroll-margin-top:110px}
+.simple-nav{position:sticky;top:20px;z-index:20;display:flex;align-items:center;justify-content:space-between;width:min(1100px,calc(100% - 60px));margin:20px auto 0;padding:8px 14px 8px 24px;min-height:62px;border:1px solid #25292424;border-radius:40px;background:#f5f4f0b8;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 4px 20px #333b2710}
+.simple-nav__brand{color:inherit;font:500 16px Arial,sans-serif;letter-spacing:.045em;text-decoration:none}
+.simple-nav__toggle{width:46px;height:44px;display:grid;align-content:center;gap:7px;justify-items:center;border:0;border-radius:50%;background:transparent;cursor:pointer}
+.simple-nav__toggle span{width:26px;height:2px;background:#252924}
+.simple-nav__links{position:absolute;top:calc(100% + 10px);right:0;display:grid;min-width:240px;padding:12px 18px;border:1px solid #25292424;border-radius:20px;background:#f5f4f0f5;box-shadow:0 10px 30px #25292415}
+.simple-nav__links[hidden]{display:none}
+.simple-nav__links :is(a,button){display:block;padding:13px 5px;border:0;background:transparent;color:inherit;text-align:left;font:500 15px Arial,sans-serif;text-decoration:none;cursor:pointer}
+.simple-nav__links button{border-top:1px solid #25292425}
+.simple-eyebrow{font:11px/1.5 Arial,sans-serif;letter-spacing:.12em;margin:0 0 22px}
+.simple-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.8fr);align-items:center;gap:8%;min-height:calc(100dvh - 130px);padding:80px 0 105px}
+.simple-hero__title{margin:0 0 30px;font:600 clamp(45px,5.6vw,80px)/1.12 Arial,sans-serif;letter-spacing:-.025em;perspective:700px}
+.simple-hero__title span{display:block;transform-origin:top}
+.simple-hero__intro{max-width:530px;font:16px/1.7 Arial,sans-serif;color:#5d6357;margin:0 0 28px}
+.simple-actions{display:flex;flex-wrap:wrap;align-items:center;gap:28px}
+.simple-actions a,.simple-link{display:inline-flex;align-items:center;gap:32px;min-height:44px;color:inherit;font-size:14px;text-decoration:none}
+.simple-link{padding-block:12px;border-bottom:1px solid #252924}
+.simple-portrait{display:flex;flex-direction:column;justify-content:space-between;align-self:center;aspect-ratio:.78;padding:25px;background:#e6e6dc;border:1px solid #25292425;box-shadow:12px 12px #efeee7;transform:rotate(2deg)}
+.simple-portrait__image{display:block;width:100%;min-height:0;flex:1 1 0;object-fit:cover;object-position:center;margin-bottom:20px}
+.simple-portrait strong{display:block;font:500 20px Arial,sans-serif;margin-bottom:7px}
+.simple-portrait div>span{font:11px Arial,sans-serif;color:#5d6357}
+.simple-hero__note{position:absolute;right:0;bottom:24px;margin:0;text-align:right;font:11px/1.6 Arial,sans-serif;color:#797f71}
+.simple-about{display:grid;grid-template-columns:1fr 2fr;gap:8%;padding:90px 0 110px;border-top:1px solid #25292433}
+.simple-about h2,.simple-section-head h2{margin:0 0 30px;font:600 clamp(36px,4.5vw,64px)/1.12 Arial,sans-serif;letter-spacing:-.025em}
+.simple-about p:not(.simple-eyebrow){max-width:620px;font:16px/1.8 Arial,sans-serif;color:#5d6357}
+.simple-section-head{padding:25px 0 45px}
+.simple-section-head>p:last-child{max-width:450px;font:15px/1.7 Arial,sans-serif;color:#5d6357}
+.simple-services{padding-top:30px}
+.simple-service-list{display:grid;gap:65px;padding:5px 0 90px}
+.simple-service{display:grid;grid-template-columns:32px minmax(0,1fr);gap:20px;width:68%;padding:25px 0}
+.simple-service:nth-child(2n){margin-left:auto}
+.simple-service__number{font:500 22px Arial,sans-serif;color:#717a68}
+.simple-service h3{margin:0 0 24px;font:600 clamp(30px,4.2vw,58px)/1.12 Arial,sans-serif}
+.simple-service p{max-width:590px;font:15px/1.7 Arial,sans-serif;color:#5d6357}
+.simple-service .simple-service__tools{margin:25px 0 0;font-size:10px;letter-spacing:.1em}
+.simple-projects{padding:40px 0}
+.simple-project{display:grid;grid-template-columns:.75fr 1.25fr;gap:8%;align-items:center;padding:65px 0 90px;border-top:1px solid #25292430}
+.simple-project:nth-of-type(2n){grid-template-columns:1.25fr .75fr}
+.simple-project:nth-of-type(2n) .simple-project__copy{order:2}
+.simple-project h3{margin:0 0 22px;font:600 clamp(28px,3.5vw,48px)/1.12 Arial,sans-serif}
+.simple-project p{font:14px/1.8 Arial,sans-serif;color:#5d6357}
+.simple-project :is(img,video,picture){display:block;width:100%;min-width:0;height:auto}
+.simple-project>:is(img,video,picture){box-shadow:0 10px 22px #25292412}
+.simple-project video{aspect-ratio:16/9;background:#dce1d3}
+.simple-contact{padding:80px 0 75px;border-top:1px solid #25292430}
+.simple-contact h2{margin:0 0 40px;font:600 clamp(55px,8vw,112px)/1.05 Arial,sans-serif;letter-spacing:-.03em}
+.simple-contact a{display:block;width:fit-content;color:inherit;text-decoration:none;font:14px/1.6 Arial,sans-serif;min-height:44px}
+.simple-contact .simple-contact__email{font-size:clamp(18px,3vw,32px);margin-bottom:18px;border-bottom:1px solid #252924;overflow-wrap:anywhere}
+.simple-other-side{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:32px 0;border-top:1px solid #25292430}
+.simple-other-side p{font:500 20px Arial,sans-serif}
+.simple-other-side button,.simple-footer button{border:0;border-bottom:1px solid #252924;background:transparent;color:inherit;min-height:44px;padding:8px 0;cursor:pointer;font:14px Arial,sans-serif}
+.simple-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:28px 0 35px;font:10px Arial,sans-serif;letter-spacing:.06em;color:#6d7565}
+.simple-portfolio.has-motion [data-reveal]{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s cubic-bezier(.16,1,.3,1)}
+.simple-portfolio.has-motion :where(.simple-service)[data-reveal]{transform:translate(-24px)}
+.simple-portfolio.has-motion :where(.simple-service:nth-child(2n))[data-reveal]{transform:translate(24px)}
+.simple-portfolio.has-motion [data-reveal].is-visible{opacity:1;transform:none}
+.simple-portfolio :is(button,a):focus-visible{outline:2px solid #56734a;outline-offset:5px}
+@media(max-width:760px){.simple-wrap{width:calc(100% - 40px)}
+.simple-nav{width:calc(100% - 32px);top:12px;margin-top:12px;padding-left:20px;min-height:56px}
+.simple-hero{grid-template-columns:1fr;padding:70px 0 90px;gap:45px}
+.simple-hero__title{font-size:clamp(37px,8.7vw,65px)}
+.simple-hero__intro{font-size:14px}
+.simple-eyebrow{font-size:9px}
+.simple-portrait{width:58%;max-width:280px;margin-left:auto;aspect-ratio:.9;padding:20px}
+.simple-portrait__image{margin-bottom:15px}
+.simple-portrait strong{font-size:21px}
+.simple-portrait div>span{font-size:9px}
+.simple-about{grid-template-columns:1fr;gap:12px;padding:65px 0}
+.simple-about p:not(.simple-eyebrow){font-size:14px}
+.simple-service-list{gap:30px;padding-bottom:30px}
+.simple-service{width:92%;grid-template-columns:25px minmax(0,1fr);padding:20px 0;gap:12px}
+.simple-service h3{font-size:32px}
+.simple-service p{font-size:13px}
+.simple-service .simple-service__tools{font-size:9px}
+.simple-project,.simple-project:nth-of-type(2n){grid-template-columns:1fr;padding:40px 0 55px;gap:26px}
+.simple-project:nth-of-type(2n) .simple-project__copy{order:initial}
+.simple-project>picture{width:68%;margin-left:auto}
+.simple-contact{padding-block:55px}}
+@media(prefers-reduced-motion:reduce){.simple-portfolio{scroll-behavior:auto}
+.simple-portfolio.has-motion [data-reveal]{opacity:1;transform:none;transition:none}
+.simple-portfolio.has-motion :where(.simple-service)[data-reveal]{transform:none}}
+/* ===== 조재휴 포트폴리오 추가 규칙 (DESIGN.md §8) ===== */
+.simple-project>.simple-project__phone{width:min(100%,280px);justify-self:center;border:1px solid #25292425}
+.simple-contact p.simple-contact__email{width:fit-content;margin:0 0 18px;padding-bottom:6px;color:#5d6357}
+:is(.portfolio-entry,.simple-portfolio,.projects-panel,.design-book,.sprout-message,.glass-menu){word-break:keep-all;overflow-wrap:break-word}
+/* ===== Design Book — 원본 design-book-C6W7BonN.css ===== */
+.design-book{--sketchbook-cover: #242424;--sketchbook-cover-edge: #080808;--sketchbook-paper: #fffef9;position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:transparent;color:#f5f2e7}
+.design-book::backdrop{background:#10231d80;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.design-book__bar{position:absolute;inset:0 0 auto;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding:10px clamp(14px,3vw,44px)}
+.design-book__back{min-height:44px;padding:8px 0;border:0;background:transparent;color:inherit;font:14px Arial,sans-serif;cursor:pointer}
+.design-book__bar h1{margin:0;font:400 clamp(20px,2vw,30px)/1 "Bebas Neue",sans-serif;letter-spacing:.06em}
+.design-book__brand{font:13px Bebas Neue,sans-serif;letter-spacing:.13em}
+.design-book__stage{position:absolute;inset:74px 0 54px;opacity:0;transform:translateY(35px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.16,1,.3,1)}
+.design-book.is-presented .design-book__stage{opacity:1;transform:none}
+.design-book__reader{position:absolute;left:50%;top:50%;width:var(--book-spread-width);height:var(--book-page-height);transform:translate(-50%,-50%);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.design-book__reader:active{cursor:grabbing}
+.design-book__canvas{position:absolute;width:135%;height:160%;left:-17.5%;top:-30%;pointer-events:none}
+.design-book__canvas canvas{display:block;width:100%!important;height:100%!important}
+.design-book__sources{position:absolute;left:-10000px;top:0;pointer-events:none}
+.book-page{position:relative;flex:none;width:var(--book-page-width);height:var(--book-page-height);overflow:hidden;margin:0;padding:0;background:var(--sketchbook-paper);color:#252924;font-family:Arial,sans-serif;--sketchbook-cover: #242424;--sketchbook-paper: #fffef9}
+.book-page__content{display:flex;flex-direction:column;gap:calc(var(--book-page-width) * .045);height:100%;padding:calc(var(--book-page-width) * .08)}
+.book-page__content h2{flex:none;margin:0;padding-bottom:calc(var(--book-page-width) * .025);border-bottom:1px solid #596050;font:500 calc(var(--book-page-width) * .071)/1.15 Arial,sans-serif}
+.book-page__media{flex:none;width:100%;aspect-ratio:16/9;margin:calc(var(--book-page-width) * .02) 0}
+.book-page__media :is(img,video){display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.book-page__copy{margin:0;font:calc(var(--book-page-width) * .031)/1.55 Arial,sans-serif;color:#50584b}
+.book-page__foot{display:flex;justify-content:space-between;gap:10px;margin-top:auto;font:calc(var(--book-page-width) * .023)/1.2 Arial,sans-serif;color:#737a6d}
+.mobile-book-cover{position:relative;width:100%;height:100%;overflow:hidden;padding:calc(var(--book-page-width) * .09);background:#242424;color:#eeeadd}
+.book-cover__brand{margin:0 0 calc(var(--book-page-width) * .08);font:calc(var(--book-page-width) * .025)/1.4 Arial,sans-serif}
+.mobile-book-cover h2{margin:0;font:400 calc(var(--book-page-width) * .108)/1.12 "Anton",sans-serif;letter-spacing:-.015em}
+.book-cover__sticker{display:block;width:82%;height:47%;object-fit:contain;margin:calc(var(--book-page-width) * .045) auto}
+.book-cover__note{display:block;font:calc(var(--book-page-width) * .023)/1.4 Arial,sans-serif}
+.design-book__fallback{display:flex;width:100%;height:100%;filter:drop-shadow(0 10px 18px #0003)}
+.design-book__fallback.is-closed{justify-content:center}
+.has-book-renderer .design-book__fallback{display:none}
+.design-book__help{position:absolute;inset:auto 12px max(10px,env(safe-area-inset-bottom));z-index:4;text-align:center;pointer-events:none}
+.design-book__count{display:block;margin-bottom:5px;font:12px Arial,sans-serif}
+.design-book__help p{margin:0;font:11px Arial,sans-serif}
+.design-book__rotate{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;text-align:center;padding:60px 24px}
+.design-book__rotate[hidden]{display:none}
+.design-book__rotate svg{width:140px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rotate-phone{transform-origin:60px 50px;animation:book-rotate-guide 3.5s ease-in-out infinite}
+.design-book__rotate h2{margin:0;font:500 25px Arial,sans-serif}
+.design-book__rotate p{margin:0;font:14px Arial,sans-serif}
+.design-book__portrait{margin-top:18px;min-height:44px;padding:8px 0;border:0;border-bottom:1px solid #f5f2e770;background:transparent;color:inherit;font:12px Arial,sans-serif;cursor:pointer}
+.is-waiting :is(.design-book__stage,.design-book__help){visibility:hidden}
+.design-book :is(button,[tabindex]):focus-visible{outline:2px solid #fff8df;outline-offset:4px}
+@keyframes book-rotate-guide{0%,15%{transform:rotate(0)}
+50%,80%{transform:rotate(-90deg)}
+to{transform:rotate(0)}}
+@media(max-width:739px){.design-book__bar{min-height:52px;gap:10px}
+.design-book__brand{display:none}
+.design-book__bar h1{font-size:18px}
+.design-book__back{font-size:12px}
+.design-book__stage{inset:62px 0 48px}}
+@media(pointer:coarse)and (orientation:landscape){.design-book__bar{min-height:40px;padding-block:0;padding-inline:max(16px,env(safe-area-inset-left))}
+.design-book__stage{inset:44px 0 34px}
+.design-book__help{bottom:max(5px,env(safe-area-inset-bottom))}
+.design-book__count,.design-book__help p{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.design-book__stage{transition:none;transform:none}
+.rotate-phone{animation:none;transform:rotate(-90deg)}}
+.cover-stock-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.mobile-book-cover>:not(.cover-stock-image){position:relative}
+.design-book__back:focus-visible{outline:none;text-decoration:underline;text-underline-offset:6px}
+
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.0/examples/jsm/"
+} }
+</script>
+</head>
+<body data-portfolio-mode="choice">
+<section class="portfolio-entry" id="portfolio-entry" aria-labelledby="entry-title">
+  <div class="portfolio-entry__brand">조재휴</div>
+  <div class="portfolio-entry__content"><p class="portfolio-entry__eyebrow">조재휴 / 명지대학교 산업경영공학과</p><h1 id="entry-title">Two sides.<br>One creative.</h1><p class="portfolio-entry__intro">나의 아이디어로 AI를 활용해 제작,활용하기</p><div class="portfolio-entry__actions"><button type="button" id="choose-simple">Simple Portfolio <span aria-hidden="true">↗</span></button><button type="button" id="choose-creative">Creative Portfolio <span aria-hidden="true">↗</span></button></div><p class="portfolio-entry__note">See the other side of this portfolio.</p></div>
+  <p class="portfolio-entry__status" id="entry-status" role="status" aria-live="polite"></p>
+</section>
+<div class="site-loader" id="site-loader" role="status" aria-live="polite" aria-label="Loading website">
+  <div class="loader-tv" role="img" aria-label="Retro television loading indicator">
+    <img data-src="https://pixidimworld-portfolio.vercel.app/images/svg-loading-scene.png" alt="" width="600" height="600" />
+    <span id="loader-counter" aria-hidden="true">0</span>
+  </div>
+  <span class="sr-only" id="loader-status">Loading 0 percent</span>
+</div>
+<button class="cv-toggle" id="cv-toggle" type="button" aria-label="Open simple portfolio">CV</button>
+<main class="hero" aria-label="Portfolio studio environment">
+  <div class="environment-backdrop" aria-hidden="true"></div>
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-haspopup="dialog" aria-controls="portfolio-menu" aria-expanded="false"></button>
+  <div class="music-indicator" id="music-indicator" role="img" aria-label="Background music paused">
+    <svg class="music-indicator__strings" viewBox="0 0 32 32" aria-hidden="true">
+      <path class="music-indicator__string" d="M8 3L8 29"/>
+      <path class="music-indicator__string" d="M16 9L16 23"/>
+      <path class="music-indicator__string" d="M24 6L24 26"/>
+    </svg>
+  </div>
+  <h1 class="portfolio-heading" aria-label="Quality engineer">
+    <span class="heading-word heading-word--creative" aria-hidden="true"><span class="heading-letter">Q</span><span class="heading-letter">U</span><span class="heading-letter">A</span><span class="heading-letter">L</span><span class="heading-letter">I</span><span class="heading-letter">T</span><span class="heading-letter">Y</span></span>
+    <span class="heading-word heading-word--developer" aria-hidden="true"><span class="heading-label--desktop"><span class="heading-letter">E</span><span class="heading-letter">N</span><span class="heading-letter">G</span><span class="heading-letter">I</span><span class="heading-letter">N</span><span class="heading-letter">E</span><span class="heading-letter">E</span><span class="heading-letter">R</span></span><span class="heading-label--mobile">ENGINEER</span></span>
+  </h1>
+  <div id="threejs-container" role="application" tabindex="0" aria-label="Interactive spherical portfolio. Scroll or use Up and Down arrow keys to turn around."></div>
+  <button class="pedestal-copy" type="button">CLICK TO START</button>
+  <div class="marquee" role="region" aria-label="조재휴, 나의 아이디어로 AI를 활용해 제작,활용하기">
+    <div class="marquee-track" aria-hidden="true">
+      <div class="marquee-group">
+        <span>조재휴 • 나의 아이디어로 AI를 활용해 제작,활용하기 •</span>
+        <span>조재휴 • 나의 아이디어로 AI를 활용해 제작,활용하기 •</span>
+        <span>조재휴 • 나의 아이디어로 AI를 활용해 제작,활용하기 •</span>
+        <span>조재휴 • 나의 아이디어로 AI를 활용해 제작,활용하기 •</span>
+        <span>조재휴 • 나의 아이디어로 AI를 활용해 제작,활용하기 •</span>
+      </div>
+      <div class="marquee-group">
+        <span>조재휴 • 나의 아이디어로 AI를 활용해 제작,활용하기 •</span>
+        <span>조재휴 • 나의 아이디어로 AI를 활용해 제작,활용하기 •</span>
+        <span>조재휴 • 나의 아이디어로 AI를 활용해 제작,활용하기 •</span>
+        <span>조재휴 • 나의 아이디어로 AI를 활용해 제작,활용하기 •</span>
+        <span>조재휴 • 나의 아이디어로 AI를 활용해 제작,활용하기 •</span>
+      </div>
+    </div>
+  </div>
+</main>
+<dialog class="glass-menu" id="portfolio-menu" aria-label="Portfolio navigation">
+  <div class="glass-menu__surface" aria-hidden="true"></div>
+  <button class="glass-menu__close" type="button" aria-label="Close navigation">&times;</button>
+  <nav id="glass-menu-main" aria-label="Portfolio">
+    <button class="glass-menu__item" type="button" data-menu-action="designs">Activities</button>
+    <button class="glass-menu__item" type="button" data-menu-action="projects">Projects</button>
+    <button class="glass-menu__item" type="button" data-menu-action="contact">Contact Me</button>
+  </nav>
+  <section id="glass-menu-contact" aria-label="Contact Me" hidden>
+    <button class="glass-menu__back" type="button" aria-label="Back to navigation">&larr; Back</button>
+    <a class="glass-menu__item" href="#simple-contact" data-open-contact-page>Contact page</a>
+    <a class="glass-menu__item" href="https://rival-pouch-57895175.figma.site" target="_blank" rel="noopener noreferrer">AI Tarot ↗</a>
+  </section>
+</dialog>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+  <defs>
+    <filter id="menu-glass-refraction" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1" result="glass-blur" />
+      <feImage id="menu-glass-map" x="0" y="0" preserveAspectRatio="none" result="glass-map" />
+      <feDisplacementMap in="glass-blur" in2="glass-map" scale="22" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+</svg>
+
+<script type="module">
+/* =====================================================================
+   0. 공통
+   ===================================================================== */
+const ORIGIN = 'https://pixidimworld-portfolio.vercel.app';
+const asset = (path) => ORIGIN + path;
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)');
+
+/* =====================================================================
+   1. 스크램블 텍스트 (원본 sign-scramble 청크)
+   - 8000ms 주기, 200ms 대기 후 1800ms 동안 앞에서부터 해제, 80ms마다 랜덤 글자 갱신
+   - phrases 가 [[..],[..]] 이면 8초마다 다음 문구로 로테이션
+   ===================================================================== */
+function createScramble(phrases, render, reduced) {
+  let startedAt = null, lastTick = -1, resolvedCycle = -1;
+  const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  return {
+    start(now) { startedAt = now; lastTick = -1; resolvedCycle = -1; },
+    update(now) {
+      if (startedAt === null) return false;
+      const elapsed = Math.max(0, now - startedAt);
+      const cycle = Math.floor(elapsed / 8000);
+      if (cycle === resolvedCycle) return false;
+      const lines = Array.isArray(phrases[0]) ? phrases[cycle % phrases.length] : phrases;
+      const total = lines.join('').replace(/\s/g, '').length;
+      const inCycle = elapsed % 8000;
+      const reveal = reduced.matches ? 1 : Math.min(1, Math.max(0, (inCycle - 200) / 1800));
+      const tick = Math.floor(elapsed / 80);
+      if (tick === lastTick && reveal < 1) return false;
+      lastTick = tick;
+      let shown = 0;
+      render(lines.map((line) => [...line].map((ch) =>
+        /\s/.test(ch) || shown++ < Math.ceil(reveal * total) ? ch : LETTERS[Math.floor(Math.random() * LETTERS.length)]
+      ).join('')));
+      if (reveal === 1) resolvedCycle = cycle;
+      return true;
+    },
+  };
+}
+
+/* =====================================================================
+   2. 배경 음악 + 음악 인디케이터 (원본 index 엔트리)
+   - 오디오 분석: fftSize 512, smoothing .65, -85..-15dB, 30fps 갱신
+   - 3개 현(string) 대역: 80–300 / 300–1500 / 1500–6000Hz
+   ===================================================================== */
+let destroyMusic = null;
+function initMusic() {
+  if (destroyMusic) return;
+  const audio = new Audio();
+  audio.crossOrigin = 'anonymous'; // 교차 출처 MediaElementSource 가 무음이 되지 않도록
+  audio.preload = 'none';
+  audio.loop = true;
+  let ctx = null, gain = null, analyser = null, bins = null, raf = 0, lastFrame = 0;
+  const indicator = document.querySelector('#music-indicator');
+  const strings = [...indicator.querySelectorAll('.music-indicator__string')];
+  const energy = [0, 0, 0], lengths = [26, 14, 20], speeds = [5.2, 7.1, 4.1], phase = [0, 0.9, 1.8];
+  const bands = [[80, 300], [300, 1500], [1500, 6000]];
+  const reduced = reducedMotion();
+  let resumeTimer = null, primed = false, ready = false, busy = false, alive = true, token = 0, earliestPlay = 0;
+  const canPlay = () => !document.hidden && document.hasFocus() && document.body.dataset.portfolioMode === 'creative' && document.querySelector('.hero')?.classList.contains('is-entering');
+  const clearResume = () => { clearTimeout(resumeTimer); resumeTimer = null; };
+  const scheduleResume = (fn, delay) => { clearResume(); resumeTimer = setTimeout(() => { resumeTimer = null; fn(); }, delay); };
+  const rampTo = (value, seconds) => {
+    gain.gain.cancelScheduledValues(ctx.currentTime);
+    gain.gain.setValueAtTime(gain.gain.value, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(value, ctx.currentTime + seconds);
+  };
+  function resetStrings() {
+    cancelAnimationFrame(raf); raf = 0; energy.fill(0);
+    strings.forEach((path, i) => {
+      const x = 8 + i * 8, half = lengths[i] / 2;
+      phase[i] = i * 0.9;
+      path.setAttribute('d', `M${x} ${16 - half}L${x} ${16 + half}`);
+    });
+    indicator.setAttribute('aria-label', audio.paused ? 'Background music paused' : 'Background music playing');
+  }
+  function drawStrings(now) {
+    raf = 0;
+    if (!alive || audio.paused || !canPlay() || ctx.state !== 'running' || reduced.matches) { resetStrings(); return; }
+    if (now - lastFrame >= 1000 / 30) {
+      const dt = Math.min(0.08, (now - lastFrame) / 1000);
+      lastFrame = now;
+      analyser.getByteFrequencyData(bins);
+      let sum = 0, peak = 0;
+      for (let k = 1; k < bins.length; k += 1) { const v = bins[k] / 255; sum += v * v; peak = Math.max(peak, v); }
+      const overall = (Math.sqrt(sum / (bins.length - 1)) + peak) / 2;
+      const hzPerBin = ctx.sampleRate / analyser.fftSize;
+      strings.forEach((path, s) => {
+        const from = Math.max(1, Math.floor(bands[s][0] / hzPerBin));
+        const to = Math.min(bins.length, Math.max(from + 1, Math.ceil(bands[s][1] / hzPerBin)));
+        let bandSum = 0, bandPeak = 0;
+        for (let k = from; k < to; k += 1) { const v = bins[k] / 255; bandSum += v * v; bandPeak = Math.max(bandPeak, v); }
+        const band = Math.sqrt(bandSum / (to - from)) * 0.45 + bandPeak * 0.55;
+        const level = Math.min(1, Math.sqrt(band * 0.75 + overall * 0.25) * 1.35);
+        energy[s] += (level - energy[s]) * 0.4;
+        phase[s] += dt * speeds[s] * (0.65 + energy[s] * 0.7);
+        const pts = [], len = lengths[s];
+        for (let k = 0; k <= 20; k += 1) {
+          const t = k / 20;
+          const dx = Math.sin(phase[s] - t * Math.PI * (2.6 + s * 0.35)) * Math.sin(Math.PI * t) * energy[s] * 3.5;
+          pts.push(`${k ? 'L' : 'M'}${(8 + s * 8 + dx).toFixed(2)} ${(16 - len / 2 + t * len).toFixed(2)}`);
+        }
+        path.setAttribute('d', pts.join(''));
+      });
+    }
+    raf = requestAnimationFrame(drawStrings);
+  }
+  function startStrings() {
+    indicator.setAttribute('aria-label', 'Background music playing');
+    if (raf || reduced.matches) return;
+    lastFrame = 0; raf = requestAnimationFrame(drawStrings);
+  }
+  const onReducedChange = () => { reduced.matches || audio.paused ? resetStrings() : ready && canPlay() && startStrings(); };
+  function play() {
+    if (!alive || !ready || busy || !canPlay()) return;
+    busy = true;
+    const t = ++token;
+    Promise.all([ctx.resume(), audio.play()]).then(() => {
+      if (!alive || t !== token) return;
+      busy = false; rampTo(0.45, 0.12); startStrings();
+    }).catch(() => { if (t === token) { busy = false; audio.pause(); resetStrings(); ready = false; } });
+  }
+  function prime() {
+    if (!alive || document.hidden || busy || (primed && ready)) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!ctx) {
+      ctx = new AC({ latencyHint: 'playback' });
+      gain = ctx.createGain(); gain.gain.value = 0;
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = 512; analyser.smoothingTimeConstant = 0.65; analyser.minDecibels = -85; analyser.maxDecibels = -15;
+      bins = new Uint8Array(analyser.frequencyBinCount);
+      ctx.createMediaElementSource(audio).connect(analyser).connect(gain).connect(ctx.destination);
+      audio.src = asset('/audio/music%20(2).mp3');
+    }
+    primed = true; busy = true; earliestPlay = performance.now() + 1000;
+    const t = ++token, at = audio.currentTime;
+    gain.gain.cancelScheduledValues(ctx.currentTime);
+    gain.gain.setValueAtTime(0, ctx.currentTime);
+    Promise.all([ctx.resume(), audio.play()]).then(() => {
+      if (!alive || t !== token) return;
+      audio.pause(); audio.currentTime = at; busy = false; ready = true;
+      canPlay() ? scheduleResume(play, Math.max(0, earliestPlay - performance.now())) : ctx.suspend().catch(() => {});
+    }).catch(() => { if (t === token) { audio.pause(); busy = false; } });
+  }
+  function stop() {
+    clearResume();
+    if (busy && primed && !ready) return;
+    token += 1; busy = false; audio.pause(); resetStrings();
+    if (ctx) { gain.gain.cancelScheduledValues(ctx.currentTime); gain.gain.setValueAtTime(0, ctx.currentTime); ctx.suspend().catch(() => {}); }
+  }
+  function sync() { canPlay() ? primed && ready && !busy && audio.paused && scheduleResume(play, Math.max(0, earliestPlay - performance.now())) : stop(); }
+  document.addEventListener('click', prime, { passive: true });
+  reduced.addEventListener('change', onReducedChange);
+  document.addEventListener('visibilitychange', sync);
+  window.addEventListener('blur', stop);
+  window.addEventListener('focus', sync);
+  window.addEventListener('pagehide', stop);
+  window.addEventListener('pageshow', sync);
+  window.addEventListener('portfolio:modechange', sync);
+  window.addEventListener('portfolio:creative-ready', sync);
+  destroyMusic = () => { alive = false; stop(); };
+}
+
+/* 숨김 → 복귀 시 새로고침 (원본 동작: bfcache/백그라운드 복귀 대응) */
+(function reloadAfterHidden() {
+  let wasHidden = document.hidden, reloading = false;
+  const check = () => { if (!wasHidden || document.hidden || reloading) return; reloading = true; location.reload(); };
+  document.addEventListener('visibilitychange', () => { document.hidden ? (wasHidden = true) : check(); });
+  window.addEventListener('pagehide', () => { wasHidden = true; });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) wasHidden = true; check(); });
+})();
+initMusic();
+
+/* =====================================================================
+   3. 모드 전환: choice / simple / creative
+   ===================================================================== */
+let creativeReady = null, simpleView = null;
+const heroEl = document.querySelector('.hero');
+const entryStatus = document.querySelector('#entry-status');
+function setMode(mode) {
+  document.body.dataset.portfolioMode = mode;
+  heroEl.inert = mode !== 'creative';
+  window.dispatchEvent(new CustomEvent('portfolio:modechange', { detail: mode }));
+}
+async function openView(mode) {
+  try {
+    if (mode === 'creative') {
+      setMode('creative');
+      const img = document.querySelector('#site-loader img[data-src]');
+      if (img) { img.src = img.dataset.src; delete img.dataset.src; }
+      creativeReady ??= initCreative().catch((e) => { creativeReady = null; throw e; });
+      await creativeReady;
+      window.dispatchEvent(new Event('resize'));
+      document.querySelector('#threejs-container').focus({ preventScroll: true });
+    } else {
+      entryStatus.textContent = 'Opening the simple portfolio…';
+      simpleView ??= createSimplePortfolio({ onCreative: () => openView('creative'), onChoice: () => openView('choice') });
+      if (mode === 'choice') { setMode('choice'); document.querySelector('#choose-simple').focus({ preventScroll: true }); }
+      else { setMode('simple'); simpleView.show(); }
+    }
+    entryStatus.textContent = '';
+  } catch (e) {
+    console.error('Unable to open the portfolio.', e);
+    setMode('choice');
+    entryStatus.textContent = 'That view could not load. Please try again.';
+  }
+}
+document.querySelector('#choose-simple').addEventListener('click', () => openView('simple'));
+document.querySelector('#choose-creative').addEventListener('click', () => openView('creative'));
+document.querySelector('#cv-toggle').addEventListener('click', () => openView('simple'));
+heroEl.inert = true;
+
+/* =====================================================================
+   4. Simple 포트폴리오 (원본 simple-portfolio 청크 — 문구 원문 그대로)
+   ===================================================================== */
+function createSimplePortfolio({ onCreative, onChoice }) {
+  const root = document.createElement('main');
+  root.id = 'simple-portfolio';
+  root.className = 'simple-portfolio';
+  root.setAttribute('aria-label', '조재휴 — simple portfolio');
+  root.tabIndex = -1;
+  root.innerHTML = `<header class="simple-nav"><a href="#simple-home" class="simple-nav__brand">조재휴</a><button class="simple-nav__toggle" type="button" aria-label="Open portfolio navigation" aria-expanded="false" aria-controls="simple-nav-links"><span></span><span></span></button><nav id="simple-nav-links" class="simple-nav__links" aria-label="Simple portfolio navigation" hidden><a href="#simple-home">About me</a><a href="#simple-services">What I do</a><a href="#simple-projects">Projects</a><a href="#simple-contact">Contact</a><button type="button" data-creative>Creative portfolio ↗</button></nav></header>
+  <div class="simple-wrap">
+    <section class="simple-hero" id="simple-home"><div class="simple-hero__copy"><p class="simple-eyebrow">조재휴 / 명지대학교 산업경영공학과</p><h1 class="simple-hero__title" aria-label="나의 아이디어로 AI를 활용해 제작,활용하기"><span aria-hidden="true">나의 아이디어로</span><span aria-hidden="true">AI를 활용해</span><span aria-hidden="true">제작,활용하기</span></h1><p class="simple-hero__intro">기준을 세우고 끝까지 지키는 사람, 데이터로 문제를 찾고 개선하는 품질 엔지니어를 준비하고 있습니다.</p><div class="simple-actions"><a class="simple-link" href="#simple-projects">View my work <span aria-hidden="true">↓</span></a><a href="https://rival-pouch-57895175.figma.site" target="_blank" rel="noopener noreferrer">AI 타로카드 ↗</a></div></div><aside class="simple-portrait" aria-label="조재휴"><img class="simple-portrait__image" src="images/award-startup-pt.jpg" alt="2026 명지대 창업스토리 PT 경진대회 장려상 단체 사진" width="1000" height="750" decoding="async" fetchpriority="high"><div><strong>조재휴</strong><span>품질관리 · 품질보증(QA/QC) 지원</span></div></aside><p class="simple-hero__note">GPA 4.5 / 4.5<br>직전 학기 만점</p></section>
+    <section class="simple-about" data-reveal><p class="simple-eyebrow">A LITTLE ABOUT ME</p><div><h2>좋은 품질은 우연이 아니라<br>관리의 결과입니다.</h2><p>산업경영공학을 공부하며 좋은 품질은 우연이 아니라 관리의 결과라는 것을 배웠습니다. 통계적 가설검정, 생산계획 및 통제처럼 숫자로 판단하는 과목에 특히 흥미를 느꼈고, 직전 학기 4.5 만점을 받았습니다.</p><p>댄스동아리에서는 반복 연습으로 무대의 완성도를 맞추고, 창업 대회에서는 아이디어를 문서와 발표로 검증받았습니다. 기준을 끝까지 지키는 태도와 팀워크를 품질 현장에서 이어가고 싶습니다.</p><p>봉사활동: 어르신 급식 봉사(배식·정리), 김장 봉사(역할 분담으로 맛과 양을 맞추는 공정형 작업).</p></div></section>
+    <section class="simple-services" id="simple-services"><header class="simple-section-head" data-reveal><p class="simple-eyebrow" data-scramble>WHAT I DO</p><h2>What I do.</h2><p>데이터로 문제를 찾고, 아이디어는 AI로 만들어 봅니다.</p></header><div class="simple-service-list">
+      <article class="simple-service" data-reveal><span class="simple-service__number">01</span><div><h3>품질관리 ·<br>품질보증.</h3><p>공정의 산포를 데이터로 읽고, 불량 원인을 찾아 재발을 막는 일에 관심이 있습니다.</p><p class="simple-service__tools">통계학(가설검정) / 생산계획 및 통제 / 경제성공학 / 선형대수학</p></div></article>
+      <article class="simple-service" data-reveal><span class="simple-service__number">02</span><div><h3>AI 활용<br>제작.</h3><p>나의 아이디어로 AI를 활용해 제작,활용합니다. 대표 작업으로 AI 타로카드를 만들어 배포했습니다.</p><p class="simple-service__tools">AI 타로카드 / FIGMA SITE 배포</p></div></article>
+      <article class="simple-service" data-reveal><span class="simple-service__number">03</span><div><h3>기획과<br>발표.</h3><p>팀 대표로 서비스 PRD를 작성하고, 일관성 검토 후 반복 수정했습니다. 5분 피칭을 직접 발표했습니다.</p><p class="simple-service__tools">PRD / 반복 검증 / 5분 피칭</p></div></article>
+    </div></section>
+    <section class="simple-projects" id="simple-projects"><header class="simple-section-head" data-reveal><p class="simple-eyebrow" data-scramble>SELECTED WORK</p><h2>A few projects.</h2><p>AI로 만든 서비스, 상을 받은 기획, 그리고 무대.</p></header>
+      <article class="simple-project" data-reveal><div class="simple-project__copy"><span class="simple-eyebrow">01 / AI 활용 제작 · 대표 프로젝트</span><h3>AI 타로카드</h3><p>나의 아이디어로 AI를 활용해 제작한 타로 웹 앱입니다. 내 정보를 넣고 카드 한 장으로 나만의 해석을 받아 볼 수 있습니다.</p><a class="simple-link" href="https://rival-pouch-57895175.figma.site" target="_blank" rel="noopener noreferrer">AI 타로카드 열기 ↗</a></div><img class="simple-project__phone" src="images/ai-tarot.jpg" alt="AI 타로카드 첫 화면: 오늘의 타로, 카드 세 장과 타로 시작 버튼" width="243" height="485" loading="lazy" decoding="async"></article>
+      <article class="simple-project" data-reveal><div class="simple-project__copy"><span class="simple-eyebrow">02 / 창업스토리 PT 경진대회 · 장려상</span><h3>알고사</h3><p>구매 직전의 고민을 줄여 주는 선택 확정 지원 서비스 ‘알고사’를 기획했습니다. 팀 대표로 서비스 PRD 작성, 일관성 검토 후 반복 수정하고 5분 피칭을 직접 발표했습니다.</p></div><img src="images/award-startup-pt.jpg" alt="2026 명지대 창업스토리 PT 경진대회 장려상 단체 사진" width="1000" height="750" loading="lazy" decoding="async"></article>
+      <article class="simple-project" data-reveal><div class="simple-project__copy"><span class="simple-eyebrow">03 / 댄스동아리 CDC · 3위</span><h3>MAJESTY FESTIVAL</h3><p>정기 공연에 꾸준히 서고 있으며, 학교 축제 MAJESTY FESTIVAL 무대에서 3위(상금 20만 원)를 했습니다. 반복으로 산포를 줄이고 정해진 날 일정한 결과를 내는 습관을 얻었습니다.</p></div><img src="images/cdc-majesty-festival.jpg" alt="MAJESTY FESTIVAL 3위 댄스동아리 CDC 단체 사진" width="1000" height="750" loading="lazy" decoding="async"></article>
+    </section>
+    <section class="simple-contact" id="simple-contact" data-reveal><p class="simple-eyebrow">HAVE SOMETHING IN MIND?</p><h2>Let’s make<br>it happen.</h2><p class="simple-contact__email">이메일 [확인 필요]</p><a href="https://rival-pouch-57895175.figma.site" target="_blank" rel="noopener noreferrer">AI 타로카드 / rival-pouch-57895175.figma.site ↗</a></section>
+    <section class="simple-other-side" data-reveal><p>See the other side of this portfolio.</p><button type="button" data-creative>Explore the creative portfolio ↗</button></section>
+    <footer class="simple-footer"><span>조재휴 / 명지대학교 산업경영공학과</span><button type="button" data-choice>Choose your view ↗</button></footer>
+  </div>`;
+  document.body.appendChild(root);
+
+  const reduced = reducedMotion();
+  const toggle = root.querySelector('.simple-nav__toggle');
+  const links = root.querySelector('.simple-nav__links');
+  const closeNav = () => { links.hidden = true; toggle.setAttribute('aria-expanded', 'false'); };
+  toggle.addEventListener('click', () => { links.hidden = !links.hidden; toggle.setAttribute('aria-expanded', String(!links.hidden)); });
+  root.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNav(); });
+  root.querySelectorAll('[data-creative]').forEach((b) => b.addEventListener('click', () => { closeNav(); onCreative(); }));
+  root.querySelector('[data-choice]').addEventListener('click', onChoice);
+  root.querySelectorAll('a[href^="#simple-"]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault(); closeNav();
+    root.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'start' });
+  }));
+
+  // 섹션 eyebrow 스크램블 — 2초 후 원문으로 고정
+  function scramble(el) {
+    if (reduced.matches || el.dataset.scrambled) return;
+    el.dataset.scrambled = 'true';
+    const text = el.textContent;
+    el.setAttribute('aria-label', text);
+    const s = createScramble([text], (lines) => { el.textContent = lines[0]; }, reduced);
+    const t0 = performance.now();
+    s.start(t0);
+    const step = (now) => {
+      if (document.body.dataset.portfolioMode !== 'simple' || now - t0 >= 2000) { el.textContent = text; return; }
+      s.update(now); requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  // 스크롤 reveal — IntersectionObserver threshold .12 (원본 값)
+  const revealIO = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return;
+    target.classList.add('is-visible');
+    target.querySelectorAll('[data-scramble]').forEach(scramble);
+    revealIO.unobserve(target);
+  }), { root, threshold: 0.12 });
+  if (!reduced.matches) root.classList.add('has-motion');
+  root.querySelectorAll('[data-reveal]').forEach((el) => revealIO.observe(el));
+  // 비디오: 화면에 20% 이상 보일 때만 로드·재생
+  const videoIO = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+    target.dataset.inView = String(isIntersecting);
+    if (isIntersecting && document.body.dataset.portfolioMode === 'simple' && !document.hidden && !reduced.matches) {
+      if (target.dataset.src) { target.src = target.dataset.src; delete target.dataset.src; }
+      target.muted = true; target.play().catch(() => {});
+    } else target.pause();
+  }), { root, threshold: 0.2 });
+  root.querySelectorAll('video').forEach((v) => videoIO.observe(v));
+  const syncVideos = () => root.querySelectorAll('video').forEach((v) => {
+    if (document.body.dataset.portfolioMode !== 'simple' || document.hidden || reduced.matches) v.pause();
+    else { videoIO.unobserve(v); videoIO.observe(v); }
+  });
+  window.addEventListener('portfolio:modechange', syncVideos);
+  document.addEventListener('visibilitychange', syncVideos);
+  reduced.addEventListener('change', syncVideos);
+
+  let introPlayed = false;
+  return {
+    show() {
+      closeNav();
+      root.scrollTop = 0;
+      if (!introPlayed) {
+        introPlayed = true;
+        // h1 세 줄: rotateX(-85deg) translateY(15px) → 0, 700ms, 110ms 간격, cubic-bezier(.16,1,.3,1)
+        root.querySelectorAll('.simple-hero__title span').forEach((span, i) => {
+          if (reduced.matches) return;
+          span.animate([
+            { opacity: 0, transform: 'rotateX(-85deg) translateY(15px)' },
+            { opacity: 1, transform: 'rotateX(0) translateY(0)' },
+          ], { duration: 700, delay: i * 110, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' });
+        });
+      }
+      root.focus({ preventScroll: true });
+    },
+  };
+}
+
+/* =====================================================================
+   5. Creative 포트폴리오 — 첫 진입 시에만 three.js 로드 (원본도 동적 import)
+   ===================================================================== */
+async function initCreative() {
+const THREE = await import('three');
+const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+const { DRACOLoader } = await import('three/addons/loaders/DRACOLoader.js');
+const { HDRLoader } = await import('three/addons/loaders/HDRLoader.js');
+const {
+  Scene, Fog, PerspectiveCamera, WebGLRenderer, PMREMGenerator, AmbientLight, DirectionalLight,
+  Group, Mesh, Object3D, Vector2, Vector3, Quaternion, Matrix4, Box3, Color, Raycaster,
+  BoxGeometry, SphereGeometry, PlaneGeometry, BufferGeometry, InstancedBufferGeometry,
+  BufferAttribute, Float32BufferAttribute, InstancedBufferAttribute,
+  MeshBasicMaterial, MeshStandardMaterial, MeshPhysicalMaterial, ShaderMaterial,
+  CanvasTexture, DataTexture, TextureLoader, UniformsUtils, UniformsLib, MathUtils,
+  SRGBColorSpace, LinearFilter, LinearMipmapLinearFilter, RepeatWrapping, DoubleSide,
+  EquirectangularReflectionMapping, ACESFilmicToneMapping, PCFShadowMap, PCFSoftShadowMap,
+} = THREE;
+
+/* ---------- 5-1. 숲 새소리 (WebAudio 합성, 1.3–3.5s 간격) ---------- */
+let birdCtx = null, birdGain = null, birdWave = null, birdTimer = null, birdsOn = false;
+const birdVoices = new Set();
+const birdsAllowed = () => !document.hidden && document.body.dataset.portfolioMode === 'creative';
+function chirp(at, kind, pan) {
+  const osc = birdCtx.createOscillator(), g = birdCtx.createGain(), panner = birdCtx.createStereoPanner();
+  const pitch = 0.9 + Math.random() * 0.2, dur = [0.15, 0.12, 0.3, 0.22][kind], vol = 0.3 + Math.random() * 0.3;
+  const env = Float32Array.from({ length: 65 }, (_, k) => { const t = k / 64; return vol * (kind === 2 ? Math.exp(-t) * Math.sin(Math.PI * t) : Math.sin(Math.PI * t) ** 2); });
+  env[0] = env[env.length - 1] = 0;
+  g.gain.setValueCurveAtTime(env, at, dur);
+  panner.pan.setValueAtTime(pan, at);
+  panner.pan.linearRampToValueAtTime(-pan * 0.3, at + dur);
+  if (kind === 2) {
+    const f = Float32Array.from({ length: 129 }, (_, k) => (3000 + 200 * Math.sin(2 * Math.PI * 25 * dur * k / 128)) * pitch);
+    osc.frequency.setValueCurveAtTime(f, at, dur);
+  } else {
+    const f0 = [2000, 4500, 3000, Math.random() < 0.5 ? 2500 : 4000][kind] * pitch;
+    const f1 = kind === 0 ? 4000 * pitch : kind === 1 ? 2500 * pitch : f0;
+    osc.frequency.setValueAtTime(f0, at);
+    osc.frequency.exponentialRampToValueAtTime(f1, at + dur);
+    if (kind === 3) osc.setPeriodicWave(birdWave);
+  }
+  osc.connect(g).connect(panner).connect(birdGain);
+  birdVoices.add(osc);
+  osc.onended = () => { osc.disconnect(); g.disconnect(); panner.disconnect(); birdVoices.delete(osc); };
+  osc.start(at); osc.stop(at + dur + 0.01);
+}
+function scheduleBird() {
+  birdTimer = null;
+  if (!birdsOn || !birdsAllowed() || birdCtx.state !== 'running') return;
+  const at = birdCtx.currentTime + 0.06, kind = Math.floor(Math.random() * 4), pan = (Math.random() - 0.5) * 1.2;
+  chirp(at, kind, pan);
+  if (kind < 2 && Math.random() < 0.45) chirp(at + 0.23, kind, pan);
+  birdTimer = setTimeout(scheduleBird, 1300 + Math.random() * 2200);
+}
+function resumeBirds() {
+  if (!birdsOn || !birdsAllowed() || (birdTimer !== null && birdCtx?.state === 'running')) return;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  if (!birdCtx) {
+    birdCtx = new AC({ latencyHint: 'playback' });
+    birdGain = birdCtx.createGain(); birdGain.gain.value = 0; birdGain.connect(birdCtx.destination);
+    birdWave = birdCtx.createPeriodicWave(new Float32Array(4), new Float32Array([0, 1, 0.5, 0.25]));
+  }
+  birdCtx.resume().then(() => {
+    if (!birdsOn || !birdsAllowed() || birdCtx.state !== 'running' || birdTimer !== null) return;
+    birdGain.gain.cancelScheduledValues(birdCtx.currentTime);
+    birdGain.gain.setValueAtTime(0, birdCtx.currentTime);
+    birdGain.gain.setTargetAtTime(0.065, birdCtx.currentTime, 0.35);
+    scheduleBird();
+  }).catch(() => {});
+}
+function syncBirds() {
+  if (birdsAllowed()) { resumeBirds(); return; }
+  clearTimeout(birdTimer); birdTimer = null;
+  if (birdCtx) { for (const o of birdVoices) o.stop(); birdCtx.suspend().catch(() => {}); }
+}
+function startBirds() {
+  if (birdsOn) return;
+  birdsOn = true;
+  document.addEventListener('click', resumeBirds, { passive: true });
+  document.addEventListener('keydown', resumeBirds);
+  document.addEventListener('visibilitychange', syncBirds);
+  window.addEventListener('portfolio:modechange', syncBirds);
+  resumeBirds();
+}
+
+/* ---------- 5-2. 글래스 메뉴 (열기 280ms cubic-bezier(.22,1,.36,1)) ---------- */
+function createGlassMenu({ onDesigns, onProjects }) {
+  const toggle = document.querySelector('#menu-toggle');
+  const menu = document.querySelector('#portfolio-menu');
+  const surface = menu.querySelector('.glass-menu__surface');
+  const main = menu.querySelector('#glass-menu-main');
+  const contact = menu.querySelector('#glass-menu-contact');
+  const mapImage = document.querySelector('#menu-glass-map');
+  const reduced = reducedMotion();
+  const refraction = !!window.chrome && CSS.supports('backdrop-filter', 'url("#menu-glass-refraction")');
+  let lastSize = '', restoreFocus = true;
+  // 둥근 사각형 SDF 가장자리(14px 폭)에서 법선 방향으로 굴절시키는 변위 맵
+  function buildRefractionMap() {
+    if (!menu.open || !refraction) return;
+    const w = surface.clientWidth, h = surface.clientHeight, key = `${w}x${h}`;
+    if (!w || !h || key === lastSize) return;
+    lastSize = key;
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'), img = g.createImageData(w, h), r = Math.min(28, w / 2, h / 2);
+    for (let y = 0; y < h; y += 1) for (let x = 0; x < w; x += 1) {
+      const px = x + 0.5 - w / 2, py = y + 0.5 - h / 2;
+      const qx = Math.abs(px) - (w / 2 - r), qy = Math.abs(py) - (h / 2 - r);
+      const ox = Math.max(qx, 0), oy = Math.max(qy, 0), len = Math.hypot(ox, oy);
+      const d = -(len + Math.min(Math.max(qx, qy), 0) - r) / 14;
+      const amt = d > 0 && d < 1 ? Math.sin(Math.PI * d) * 76 : 0;
+      const nx = len > 0 ? ox / len * Math.sign(px) : qx > qy ? Math.sign(px) : 0;
+      const ny = len > 0 ? oy / len * Math.sign(py) : qy >= qx ? Math.sign(py) : 0;
+      const i = (y * w + x) * 4;
+      img.data[i] = 128 + nx * amt; img.data[i + 1] = 128 + ny * amt; img.data[i + 2] = 128; img.data[i + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    mapImage.setAttribute('width', w); mapImage.setAttribute('height', h);
+    mapImage.setAttribute('href', c.toDataURL('image/png'));
+    menu.classList.add('has-refraction');
+  }
+  const ro = new ResizeObserver(buildRefractionMap);
+  const close = (focusBack = true) => { restoreFocus = focusBack; menu.close(); };
+  toggle.addEventListener('click', () => {
+    if (menu.open) return close();
+    restoreFocus = true; main.hidden = false; contact.hidden = true;
+    menu.setAttribute('aria-label', 'Portfolio navigation');
+    menu.showModal();
+    toggle.setAttribute('aria-expanded', 'true');
+    ro.observe(surface); buildRefractionMap();
+    if (!reduced.matches) menu.animate([
+      { opacity: 0, transform: 'translateY(12px) scale(0.96)' },
+      { opacity: 1, transform: 'translateY(0) scale(1)' },
+    ], { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    main.querySelector('button').focus({ preventScroll: true });
+  });
+  menu.querySelector('.glass-menu__close').addEventListener('click', () => close());
+  menu.addEventListener('close', () => { ro.disconnect(); toggle.setAttribute('aria-expanded', 'false'); if (restoreFocus) toggle.focus({ preventScroll: true }); });
+  menu.addEventListener('click', (e) => {
+    if (e.target !== menu) return;
+    const b = menu.getBoundingClientRect();
+    if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) close();
+  });
+  main.addEventListener('click', (e) => {
+    const action = e.target.closest('[data-menu-action]')?.dataset.menuAction;
+    if (action === 'contact') {
+      main.hidden = true; contact.hidden = false;
+      menu.setAttribute('aria-label', 'Contact Me');
+      contact.querySelector('a').focus({ preventScroll: true });
+      buildRefractionMap();
+    } else if (action === 'designs' || action === 'projects') {
+      close(false);
+      action === 'designs' ? onDesigns() : onProjects();
+    }
+  });
+  // Contact page: Simple 포트폴리오의 연락처 섹션으로 이동
+  contact.querySelector('[data-open-contact-page]').addEventListener('click', async (e) => {
+    e.preventDefault();
+    close(false);
+    await openView('simple');
+    document.querySelector('#simple-contact')?.scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'start' });
+  });
+  contact.querySelector('.glass-menu__back').addEventListener('click', () => {
+    contact.hidden = true; main.hidden = false;
+    menu.setAttribute('aria-label', 'Portfolio navigation');
+    main.querySelector('[data-menu-action="contact"]').focus({ preventScroll: true });
+    buildRefractionMap();
+  });
+  return { openContact() { if (!menu.open) toggle.click(); main.querySelector('[data-menu-action="contact"]').click(); } };
+}
+
+/* ---------- 5-3. 이미지 프리로드 (2개 병렬, 15s 타임아웃) ---------- */
+const imageCache = new Map();
+function preloadImage(src) {
+  if (imageCache.has(src)) return imageCache.get(src);
+  const p = new Promise((resolve) => {
+    const img = new Image(); let done = false;
+    const finish = (ok) => {
+      if (done) return; done = true; clearTimeout(timer); img.onload = img.onerror = null;
+      if (!ok) { imageCache.delete(src); img.removeAttribute('src'); }
+      resolve(ok);
+    };
+    const timer = setTimeout(() => finish(null), 15000);
+    img.crossOrigin = 'anonymous'; img.decoding = 'async'; img.fetchPriority = 'low';
+    img.onload = () => Promise.resolve().then(() => img.decode?.()).catch(() => {}).then(() => finish(img));
+    img.onerror = () => finish(null);
+    img.src = src;
+  });
+  imageCache.set(src, p);
+  return p;
+}
+async function preloadImages(list) {
+  const queue = [...new Set(list.filter(Boolean))]; let i = 0;
+  const worker = async () => { while (i < queue.length) await preloadImage(queue[i++]); };
+  await Promise.all([worker(), worker()]);
+}
+
+/* ---------- 5-4. Projects 패널 (열기 550ms (.22,1,.36,1) / 닫기 350ms (.4,0,1,1)) ---------- */
+let projectsPanel = null, projectsClosing = false, projectsReturnFocus = null, projectsVideoIO = null;
+const reducedCreative = reducedMotion();
+function buildProjectsPanel() {
+  const d = document.createElement('dialog');
+  d.className = 'projects-panel';
+  d.setAttribute('aria-labelledby', 'projects-title');
+  d.innerHTML = `<header class="projects-panel__bar">
+    <button class="projects-panel__close" type="button" aria-label="Close projects">&times;</button>
+    <span>조재휴 / SELECTED WORK</span>
+  </header>
+  <div class="projects-panel__content">
+    <div class="projects-panel__intro"><span class="projects-eyebrow">AI 활용 제작 · 기획 · 무대</span><h1 id="projects-title">Projects.</h1><p>나의 아이디어로 AI를 활용해 제작,활용하기</p></div>
+    <article class="project-story" aria-labelledby="tarot-title">
+      <div class="project-story__heading"><span class="projects-eyebrow">01 / AI 활용 제작 · 대표 프로젝트</span><h2 id="tarot-title">AI 타로카드</h2><p>하루에 한 장, 나를 위한 메시지</p></div>
+      <div class="project-story__copy"><p>나의 아이디어로 AI를 활용해 제작한 타로 웹 앱입니다.</p><p>내 정보를 넣고 카드 한 장으로 나만의 해석을 받아 보는 흐름입니다. 오락용 타로이며, 입력 정보는 저장하지 않습니다.</p>
+      <a class="project-visit" href="https://rival-pouch-57895175.figma.site" target="_blank" rel="noopener noreferrer">AI 타로카드 열기 <span aria-hidden="true">↗</span></a></div>
+      <div class="project-images--single-mobile"><figure class="project-image"><img data-src="images/ai-tarot.jpg" alt="AI 타로카드 첫 화면: 오늘의 타로, 카드 세 장과 타로 시작 버튼" width="243" height="485" loading="lazy" decoding="async"/><figcaption>배포 사이트 첫 화면</figcaption></figure></div>
+    </article>
+    <article class="project-story" aria-labelledby="algosa-title">
+      <div class="project-story__heading"><span class="projects-eyebrow">02 / 2026 명지대 창업스토리 PT 경진대회 · 장려상</span><h2 id="algosa-title">알고사</h2><p>구매 직전의 고민을 줄여 주는 선택 확정 지원 서비스</p></div>
+      <div class="project-story__copy"><p>구매 직전의 고민을 줄여 주는 선택 확정 지원 서비스 ‘알고사’를 기획했습니다.</p><p>팀 대표로 서비스 PRD 작성, 일관성 검토 후 반복 수정했고, 5분 피칭을 직접 발표했습니다.</p><p>요구사항을 명확히 정의하고 기준에 맞는지 반복 검증하는 경험이었습니다.</p></div>
+      <figure class="project-image"><img data-src="images/award-startup-pt.jpg" alt="2026 명지대 창업스토리 PT 경진대회 장려상 단체 사진" width="1000" height="750" loading="lazy" decoding="async"/><figcaption>명지대 창업교육센터 · 장려상</figcaption></figure>
+    </article>
+    <article class="project-story" aria-labelledby="cdc-title">
+      <div class="project-story__heading"><span class="projects-eyebrow">03 / 댄스동아리 CDC · 3위</span><h2 id="cdc-title">MAJESTY FESTIVAL</h2><p>반복으로 산포를 줄이는 무대</p></div>
+      <div class="project-story__copy"><p>정기 공연에 꾸준히 서고 있으며, 학교 축제 MAJESTY FESTIVAL 무대에서 3위(상금 20만 원)를 했습니다.</p><p>같은 동작을 수없이 맞추며 편차를 줄이는 연습, 공연 일정에 맞춘 팀 단위 준비와 협업을 했습니다.</p><p>반복으로 산포를 줄이고 정해진 날 일정한 결과를 내는 습관을 얻었습니다.</p></div>
+      <figure class="project-image"><img data-src="images/cdc-majesty-festival.jpg" alt="MAJESTY FESTIVAL 3위 댄스동아리 CDC 단체 사진" width="1000" height="750" loading="lazy" decoding="async"/><figcaption>MAJESTY FESTIVAL · 3위</figcaption></figure>
+    </article>
+    <footer class="projects-panel__footer">조재휴 / 기준을 세우고 끝까지 지키는 사람.</footer>
+  </div>`;
+  document.body.appendChild(d);
+  projectsVideoIO = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting && d.open && !document.hidden) {
+        if (target.dataset.src) { target.src = target.dataset.src; delete target.dataset.src; }
+        target.muted = true;
+        if (!reducedCreative.matches) target.play().catch(() => {});
+      } else target.pause();
+    }
+  }, { root: d, threshold: 0.1 });
+  d.querySelector('.projects-panel__close').addEventListener('click', closeProjects);
+  d.addEventListener('cancel', (e) => { e.preventDefault(); closeProjects(); });
+  d.addEventListener('click', (e) => {
+    if (e.target !== d) return;
+    const b = d.getBoundingClientRect();
+    if (e.clientX > b.right || e.clientX < b.left) closeProjects();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) d.querySelectorAll('video').forEach((v) => v.pause());
+    else if (d.open) { projectsVideoIO.disconnect(); d.querySelectorAll('video').forEach((v) => projectsVideoIO.observe(v)); }
+  });
+  return d;
+}
+function preloadProjects() {
+  projectsPanel ||= buildProjectsPanel();
+  return preloadImages([...projectsPanel.querySelectorAll('img')].map((i) => i.dataset.src || i.getAttribute('src')).filter(Boolean));
+}
+function openProjects() {
+  projectsPanel ||= buildProjectsPanel();
+  if (projectsPanel.open || projectsClosing) return;
+  projectsReturnFocus = document.activeElement;
+  projectsPanel.querySelectorAll('img[data-src]').forEach((img, i) => { if (i === 0) img.loading = 'eager'; img.src = img.dataset.src; delete img.dataset.src; });
+  projectsPanel.showModal();
+  projectsPanel.scrollTop = 0;
+  projectsPanel.querySelectorAll('video').forEach((v) => projectsVideoIO.observe(v));
+  if (!reducedCreative.matches) projectsPanel.animate([{ transform: 'translateX(-100%)' }, { transform: 'translateX(0)' }], { duration: 550, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+  projectsPanel.querySelector('.projects-panel__close').focus({ preventScroll: true });
+}
+async function closeProjects() {
+  if (!projectsPanel?.open || projectsClosing) return;
+  projectsClosing = true;
+  projectsVideoIO.disconnect();
+  projectsPanel.querySelectorAll('video').forEach((v) => v.pause());
+  if (!reducedCreative.matches) await projectsPanel.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-100%)' }], { duration: 350, easing: 'cubic-bezier(0.4, 0, 1, 1)' }).finished.catch(() => {});
+  projectsPanel.close();
+  projectsClosing = false;
+  if (projectsReturnFocus?.isConnected) projectsReturnFocus.focus({ preventScroll: true });
+}
+
+/* ---------- 5-5. 스케치북 텍스처 프리로드 ---------- */
+const sketchCache = new Map();
+const SKETCH = { stock: asset('/sketchbook/charcoal-paper.webp'), sticker: asset('/sketchbook/sticker.png') };
+function loadSketch(src, priority) {
+  const hit = sketchCache.get(src);
+  if (hit) { if (priority === 'high') hit.image.fetchPriority = 'high'; return hit.promise; }
+  const img = new Image(), entry = { image: img, promise: null };
+  entry.promise = new Promise((resolve) => {
+    let done = false;
+    const finish = (ok) => { if (done) return; done = true; clearTimeout(timer); img.onload = img.onerror = null; if (!ok) { sketchCache.delete(src); img.removeAttribute('src'); } resolve(ok); };
+    const timer = setTimeout(() => finish(null), 15000);
+    img.crossOrigin = 'anonymous'; img.decoding = 'async'; img.fetchPriority = priority;
+    img.onload = () => Promise.resolve().then(() => img.decode?.()).catch(() => {}).then(() => finish(img));
+    img.onerror = () => finish(null);
+    img.src = src;
+  });
+  sketchCache.set(src, entry);
+  return entry.promise;
+}
+async function preloadSketchbook(priority = 'low') {
+  const [stock, sticker] = await Promise.all([loadSketch(SKETCH.stock, priority), loadSketch(SKETCH.sticker, priority)]);
+  return { stock, sticker };
+}
+
+/* ---------- 5-6. 터치 기기 전체화면 (갤러리) ---------- */
+let fullscreenState = null;
+const isTouchDevice = () => matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 1000);
+const isTouchPortrait = () => isTouchDevice() && innerHeight > innerWidth;
+function enterGalleryFullscreen() {
+  if (!isTouchDevice() || fullscreenState) return;
+  const s = { fullscreen: false, pending: Promise.resolve() };
+  fullscreenState = s;
+  if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+    try {
+      s.pending = document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(async () => {
+        s.fullscreen = document.fullscreenElement === document.documentElement;
+        if (fullscreenState !== s && s.fullscreen) await document.exitFullscreen?.().catch(() => {});
+      }).catch(() => {});
+    } catch {}
+  }
+}
+async function exitGalleryFullscreen() {
+  const s = fullscreenState; fullscreenState = null;
+  if (!s) return;
+  await s.pending;
+  if (s.fullscreen && document.fullscreenElement === document.documentElement) await document.exitFullscreen?.().catch(() => {});
+}
+
+/* ---------- 5-7. Designs 데이터 (원문 그대로 9개) ---------- */
+// 활동 북에 들어가는 항목 — 출처: PROFILE.md (src 없는 항목은 사진 없이 글만 표시)
+const DESIGNS = [
+  { title: 'AI 타로카드', category: 'AI 활용 제작 · 대표 프로젝트', description: '나의 아이디어로 AI를 활용해 제작한 타로 웹 앱입니다. 내 정보를 넣고 카드 한 장으로 나만의 해석을 받아 볼 수 있습니다.', src: 'images/ai-tarot.jpg', width: 243, height: 485, alt: 'AI 타로카드 첫 화면' },
+  { title: '창업스토리 PT 장려상', category: '2026 명지대 창업스토리 PT 경진대회', description: '구매 직전의 고민을 줄여 주는 선택 확정 지원 서비스 ‘알고사’를 기획했습니다. 팀 대표로 서비스 PRD 작성, 일관성 검토 후 반복 수정하고 5분 피칭을 직접 발표했습니다.', src: 'images/award-startup-pt.jpg', width: 1000, height: 750, alt: '창업스토리 PT 경진대회 장려상 단체 사진' },
+  { title: 'CDC · MAJESTY FESTIVAL 3위', category: '댄스동아리 CDC', description: '정기 공연에 꾸준히 서고 있으며, 학교 축제 MAJESTY FESTIVAL 무대에서 3위(상금 20만 원)를 했습니다. 반복으로 산포를 줄이고 정해진 날 일정한 결과를 내는 습관을 얻었습니다.', src: 'images/cdc-majesty-festival.jpg', width: 1000, height: 750, alt: 'MAJESTY FESTIVAL 3위 단체 사진' },
+  { title: '봉사활동', category: '지역 봉사', description: '어르신 급식 봉사(배식·정리)를 했습니다. 김장 봉사에서는 역할 분담으로 맛과 양을 맞추는 공정형 작업을 했습니다.' },
+];
+let designBook = null;
+const preloadDesigns = () => Promise.all([preloadImages(DESIGNS.filter((d) => d.src && !d.video).map((d) => d.src)), preloadSketchbook()]);
+async function openDesigns() {
+  document.body.classList.add('is-gallery-open');
+  enterGalleryFullscreen();
+  try {
+    designBook ||= createDesignBook(DESIGNS);
+    return await designBook.open();
+  } catch (e) {
+    await exitGalleryFullscreen();
+    document.body.classList.remove('is-gallery-open');
+    window.dispatchEvent(new Event('resize'));
+    throw e;
+  }
+}
+
+/* =====================================================================
+   5-8. THE DESIGN BOOK — 3D 페이지 컬 (원본 design-book 청크)
+   페이지 넘김 1250ms smoothstep, 첫 오픈 2.6s 후 1900ms 자동 넘김
+   수식은 원본 그대로 두고 이름만 풀어 씀
+   ===================================================================== */
+const PAGE_ASPECT = 5 / 4;
+const KEY_LIGHT = Object.freeze({ x: -0.45, y: 0.65, z: 1 });
+function spreadFrame(index, count) {
+  return index === 0 ? { center: -0.5, left: 1, width: 1, leftRadius: 0, rightRadius: 16, leftContact: 0, rightContact: 1 }
+    : index === count - 1 ? { center: 0.5, left: 0, width: 1, leftRadius: 16, rightRadius: 0, leftContact: 1, rightContact: 0 }
+    : { center: 0, left: 0, width: 2, leftRadius: 14, rightRadius: 14, leftContact: 1, rightContact: 1 };
+}
+function turnFrame(from, o, progress, count) {
+  const last = count - 1;
+  const to = from === 0 && o === 0 ? 1 : from === last - 2 && o === 0 ? last : from;
+  const a = spreadFrame(from, count), b = spreadFrame(to, count);
+  const t = Math.max(0, Math.min(1, progress));
+  const mix = (s, n) => s + (n - s) * t;
+  const smooth = (s) => { const n = Math.max(0, Math.min(1, s)); return n * n * (3 - 2 * n); };
+  const contact = (s, n) => s === n ? s : s < n ? smooth((t - 0.82) / 0.18) : 1 - smooth(t / 0.18);
+  return { center: mix(a.center, b.center), left: mix(a.left, b.left), width: mix(a.width, b.width), leftRadius: mix(a.leftRadius, b.leftRadius), rightRadius: mix(a.rightRadius, b.rightRadius), leftContact: contact(a.leftContact, b.leftContact), rightContact: contact(a.rightContact, b.rightContact) };
+}
+function makeBookRenderer(host, w, h) {
+  const r = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
+  r.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
+  r.setSize(w, h);
+  r.outputColorSpace = SRGBColorSpace;
+  r.shadowMap.enabled = false;
+  r.domElement.setAttribute('aria-hidden', 'true');
+  host.replaceChildren(r.domElement);
+  return r;
+}
+function addKeyLight(scene, x = 0) {
+  const l = new DirectionalLight(0xffffff, 3.6);
+  l.target.position.set(x, 0, 0);
+  l.position.copy(l.target.position).add(new Vector3(KEY_LIGHT.x, KEY_LIGHT.y, KEY_LIGHT.z).multiplyScalar(4));
+  l.castShadow = false;
+  scene.add(l.target, l);
+}
+function paperGrainTexture() {
+  const data = new Uint8Array(1048576);
+  const hash = (x, y) => { let v = Math.imul(x + 17, 374761393) ^ Math.imul(y + 53, 668265263); v = Math.imul(v ^ v >>> 13, 1274126177); return ((v ^ v >>> 16) >>> 0) / 4294967295; };
+  for (let y = 0; y < 512; y++) for (let x = 0; x < 512; x++) {
+    const fibre = hash(Math.floor(x / 3), y), n = hash(x, y) * 0.7 + fibre * 0.3, i = (y * 512 + x) * 4;
+    data[i] = data[i + 1] = data[i + 2] = Math.round(255 * (0.22 + n * 0.56)); data[i + 3] = 255;
+  }
+  const t = new DataTexture(data, 512, 512);
+  t.wrapS = t.wrapT = RepeatWrapping; t.repeat.set(1, PAGE_ASPECT);
+  t.magFilter = LinearFilter; t.minFilter = LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true;
+  return t;
+}
+// DOM 페이지를 2D 캔버스에 직접 그려 텍스처로 만든다 (글자 줄바꿈은 Range 로 측정)
+function paintPageTexture(page, w, h, draw = true, maxRatio = 3) {
+  const canvas = document.createElement('canvas'), ratio = Math.min(maxRatio, Math.max(2, window.devicePixelRatio));
+  canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio);
+  const g = canvas.getContext('2d'); g.scale(ratio, ratio);
+  const isCover = !!page.querySelector('.mobile-book-cover'), cs = getComputedStyle(page);
+  const coverColor = cs.getPropertyValue('--sketchbook-cover').trim(), paperColor = cs.getPropertyValue('--sketchbook-paper').trim();
+  g.fillStyle = isCover ? coverColor : paperColor; g.fillRect(0, 0, w, h);
+  if (isCover) {
+    const grad = g.createLinearGradient(0, 0, 20, 0);
+    grad.addColorStop(0, 'rgba(0, 0, 0, .22)'); grad.addColorStop(0.55, 'rgba(0, 0, 0, .04)'); grad.addColorStop(0.72, 'rgba(255, 255, 255, .025)'); grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    g.fillStyle = grad; g.fillRect(0, 0, 20, h);
+  }
+  let origin = page.getBoundingClientRect();
+  function paint(el) {
+    const st = getComputedStyle(el);
+    if (st.display === 'none' || st.visibility === 'hidden') return;
+    const b = el.getBoundingClientRect();
+    g.save();
+    if (el !== page) g.globalAlpha *= parseFloat(st.opacity);
+    if (['auto', 'scroll', 'hidden'].includes(st.overflowY)) { g.beginPath(); g.rect(b.left - origin.left, b.top - origin.top, b.width, b.height); g.clip(); }
+    for (const side of ['Top', 'Bottom']) {
+      const bw = parseFloat(st[`border${side}Width`]);
+      if (bw) { g.fillStyle = st[`border${side}Color`]; g.fillRect(b.left - origin.left, (side === 'Top' ? b.top : b.bottom - bw) - origin.top, b.width, bw); }
+    }
+    const isVideo = el instanceof HTMLVideoElement;
+    if ((el instanceof HTMLImageElement && el.complete && el.naturalWidth) || (isVideo && el.readyState >= 2)) {
+      const nw = isVideo ? el.videoWidth : el.naturalWidth, nh = isVideo ? el.videoHeight : el.naturalHeight;
+      const s = (st.objectFit === 'cover' ? Math.max : Math.min)(b.width / nw, b.height / nh), dw = nw * s, dh = nh * s;
+      g.save(); g.globalCompositeOperation = 'source-over';
+      g.drawImage(el, b.left - origin.left + (b.width - dw) / 2, b.top - origin.top + (b.height - dh) / 2, dw, dh);
+      g.restore();
+    }
+    for (const node of el.childNodes) {
+      if (node.nodeType === Node.ELEMENT_NODE) paint(node);
+      else if (node.nodeType === Node.TEXT_NODE && node.textContent?.trim()) {
+        g.font = `${st.fontStyle} ${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;
+        g.fillStyle = st.color; g.textBaseline = 'alphabetic';
+        const ascent = g.measureText('Hg').fontBoundingBoxAscent ?? parseFloat(st.fontSize) * 0.85;
+        const text = node.textContent, range = document.createRange();
+        g.letterSpacing = st.letterSpacing === 'normal' ? '0px' : st.letterSpacing;
+        let lineStart = 0, lineTop = null;
+        const flush = (end) => {
+          if (end <= lineStart || !text.slice(lineStart, end).trim()) return;
+          range.setStart(node, lineStart); range.setEnd(node, end);
+          const rb = range.getBoundingClientRect();
+          g.fillText(text.slice(lineStart, end), rb.left - origin.left, rb.top - origin.top + ascent);
+        };
+        let pos = 0;
+        for (const ch of text) {
+          range.setStart(node, pos); range.setEnd(node, pos + ch.length);
+          const rb = range.getBoundingClientRect();
+          if (rb.width && lineTop !== null && Math.abs(rb.top - lineTop) > 2) { flush(pos); lineStart = pos; }
+          if (rb.width) lineTop = rb.top;
+          pos += ch.length;
+        }
+        flush(text.length);
+      }
+    }
+    g.restore();
+  }
+  if (draw || isCover) paint(page);
+  const tex = new CanvasTexture(canvas);
+  tex.colorSpace = SRGBColorSpace; tex.anisotropy = 4;
+  tex.userData.repaint = () => { origin = page.getBoundingClientRect(); g.fillStyle = isCover ? coverColor : paperColor; g.fillRect(0, 0, w, h); paint(page); tex.needsUpdate = true; };
+  return tex;
+}
+function pageMaterial(map, grain) {
+  const back = { value: map }, faceInk = { value: 1 }, bindingShade = { value: 0.1 }, paperFill = { value: 0.45 }, gutter = { value: 0 };
+  const material = new MeshPhysicalMaterial({ map, side: DoubleSide, metalness: 0, roughness: 0.82, specularIntensity: 0.85, clearcoat: 0.12, clearcoatRoughness: 0.28, envMap: null, envMapIntensity: 0, bumpMap: grain, bumpScale: 3e-4 });
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, { backMap: back, faceInkAmount: faceInk, bindingShade, paperFill, gutterAmount: gutter, stockMap: { value: grain } });
+    shader.fragmentShader = 'uniform sampler2D backMap; uniform sampler2D stockMap; uniform float faceInkAmount; uniform float bindingShade; uniform float paperFill; uniform float gutterAmount;\n' + shader.fragmentShader;
+    shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
+    vec4 frontInk = mix(texture2D(backMap, vMapUv), texture2D(map, vMapUv), faceInkAmount);
+    vec4 backInk = texture2D(backMap, vec2(1.0 - vMapUv.x, vMapUv.y));
+    diffuseColor *= gl_FrontFacing ? frontInk : backInk;
+    float stockGrain = texture2D(stockMap, vMapUv * vec2(1.0, ${PAGE_ASPECT})).r;
+    diffuseColor.rgb *= 1.0 + (stockGrain - 0.5) * 0.12;
+    float bindingProfile = exp(-vMapUv.x * 28.0);
+    diffuseColor.rgb *= 1.0 - bindingShade * bindingProfile;
+  `);
+    shader.fragmentShader = shader.fragmentShader.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+     roughnessFactor *= 0.92 + stockGrain * 0.16;`);
+    shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
+    outgoingLight = mix(outgoingLight, max(outgoingLight, diffuseColor.rgb), paperFill);
+    outgoingLight *= 1.0 - gutterAmount * bindingProfile;
+    #include <opaque_fragment>
+    `);
+    shader.fragmentShader = shader.fragmentShader.replace('#include <clearcoat_normal_fragment_begin>', `#ifdef USE_CLEARCOAT
+      vec3 clearcoatNormal = normalize(mix(nonPerturbedNormal, normal, 0.35));
+     #endif`);
+  };
+  return { material, back, faceInk, bindingShade, paperFill, gutter };
+}
+function pageEdge(sheet, segX, segY, color, thickness) {
+  const stride = segX + 1, ring = [];
+  for (let u = 0; u < segX; u++) ring.push(u);
+  for (let u = 0; u < segY; u++) ring.push(u * stride + segX);
+  for (let u = segX; u > 0; u--) ring.push(segY * stride + u);
+  for (let u = segY; u > 0; u--) ring.push(u * stride);
+  const geo = new BufferGeometry(), pos = new Float32Array(ring.length * 18);
+  geo.setAttribute('position', new BufferAttribute(pos, 3));
+  const mat = new MeshStandardMaterial({ color, roughness: 0.85, side: DoubleSide });
+  const mesh = new Mesh(geo, mat); mesh.frustumCulled = false; mesh.castShadow = false;
+  sheet.mesh.add(mesh);
+  return {
+    mesh,
+    update() {
+      const p = sheet.geometry.attributes.position, n = sheet.geometry.attributes.normal;
+      for (let k = 0; k < ring.length; k++) {
+        const a = ring[k], b = ring[(k + 1) % ring.length];
+        [[a, 0], [a, thickness], [b, thickness], [a, 0], [b, thickness], [b, 0]].forEach(([v, d], j) => {
+          const o = k * 18 + j * 3;
+          pos[o] = p.getX(v) - n.getX(v) * d; pos[o + 1] = p.getY(v) - n.getY(v) * d; pos[o + 2] = p.getZ(v) - n.getZ(v) * d;
+        });
+      }
+      geo.attributes.position.needsUpdate = true; geo.computeVertexNormals();
+    },
+    dispose() { geo.dispose(); mat.dispose(); },
+  };
+}
+const HINGE_SINK = 0.012, HINGE_PINCH = 0.006, HINGE_FALLOFF = 0.055, CORNER = 0.036, SEG_X = 64, CORNER_SEG = 12, SEG_Y = 16 + CORNER_SEG * 2, CANVAS_W = 1.35, CANVAS_H = 1.6;
+function createBookScene(host, pageW, pageH, pages) {
+  const renderer = makeBookRenderer(host, pageW * 2 * CANVAS_W, pageH * CANVAS_H);
+  const camera = new PerspectiveCamera(2 * Math.atan(PAGE_ASPECT * CANVAS_H / (2 * 6.2)) * 180 / Math.PI, 2 * pageW * CANVAS_W / (pageH * CANVAS_H), 1, 12);
+  camera.position.set(0, 0, 6.2);
+  const scene = new Scene(), book = new Group();
+  scene.add(book); addKeyLight(scene);
+  const grain = paperGrainTexture();
+  const isBoard = (i) => i < 2 || i >= pages.length - 2;
+  const textures = pages.map((p) => paintPageTexture(p, pageW, pageH, true, 2));
+  const edgeColor = getComputedStyle(host).getPropertyValue('--sketchbook-cover-edge').trim() || '#080808';
+  const spreads = pages.length / 2, lastTurn = spreads - 1;
+  const frameIndex = (s) => s === 0 ? 0 : s === spreads ? pages.length - 1 : s * 2 - 1;
+  const restFrame = (s) => spreadFrame(frameIndex(s), pages.length);
+  let disposed = false;
+  function makeSheet(isBoardBack = false) {
+    const geometry = new PlaneGeometry(1, PAGE_ASPECT, SEG_X, SEG_Y);
+    const m = pageMaterial(textures[1], grain);
+    const mesh = new Mesh(geometry, m.material); mesh.frustumCulled = false; book.add(mesh);
+    return { ...m, geometry, mesh, edge: isBoardBack ? null : pageEdge({ geometry, mesh }, SEG_X, SEG_Y, edgeColor, 0.002), cornersReady: false };
+  }
+  const leftSheet = makeSheet(), rightSheet = makeSheet(), turning = makeSheet(), leftBoard = makeSheet(true), rightBoard = makeSheet(true);
+  const sheets = [leftSheet, rightSheet, turning, leftBoard, rightBoard];
+  function skin(sheet, front, board = false, backIndex = front) {
+    if (sheet.edge) sheet.edge.mesh.visible = board;
+    sheet.material.map = textures[front]; sheet.back.value = textures[backIndex];
+    sheet.bindingShade.value = board ? 0.04 : 0.035; sheet.paperFill.value = board ? 0 : 0.45; sheet.gutter.value = board ? 0.08 : 0.16;
+    sheet.material.roughness = board ? 0.98 : 0.82; sheet.material.specularIntensity = board ? 0.25 : 0.85;
+    const cc = board ? 0 : 0.12;
+    if (!!sheet.material.clearcoat !== !!cc) sheet.material.needsUpdate = true;
+    sheet.material.clearcoat = cc;
+  }
+  function bend(sheet, side, turn = 0, board = false, grab = 0, scale = 1, swell = 1) {
+    const pos = sheet.geometry.attributes.position, uv = sheet.geometry.attributes.uv;
+    if (!sheet.cornersReady) {
+      const cornerShare = CORNER_SEG / SEG_Y, rv = CORNER / PAGE_ASPECT, ease = (c) => rv * (1 - Math.cos(c * Math.PI / 2));
+      for (let k = 0; k < uv.count; k++) {
+        const v = 1 - Math.floor(k / (SEG_X + 1)) / SEG_Y;
+        uv.setY(k, v <= cornerShare ? ease(v / cornerShare) : v >= 1 - cornerShare ? 1 - ease((1 - v) / cornerShare) : rv + (v - cornerShare) / (1 - 2 * cornerShare) * (1 - 2 * rv));
+      }
+      uv.needsUpdate = true; sheet.cornersReady = true;
+    }
+    for (let k = 0; k < pos.count; k++) {
+      const u = uv.getX(k), v = uv.getY(k), y = (v - 0.5) * PAGE_ASPECT * scale, rc = CORNER * scale;
+      const cy = Math.max(0, Math.abs(y) - (PAGE_ASPECT * scale / 2 - rc)), inset = rc - Math.sqrt(Math.max(0, rc * rc - cy * cy));
+      const along = u * (scale - inset), hinge = Math.exp(-along / HINGE_FALLOFF), yy = y * (1 - 2 * HINGE_PINCH * hinge / (PAGE_ASPECT * scale));
+      const t = MathUtils.clamp(turn + (board ? 0 : grab * 0.065 * (v - 0.5) * 2 * Math.sin(Math.PI * turn)), 0, 1);
+      const angle = Math.PI * t, lift = board ? 0 : 0.58 * Math.sin(Math.PI * t), curl = -2 * lift, a0 = angle + lift;
+      const x = Math.abs(curl) < 1e-5 ? along * Math.cos(angle) : (Math.sin(a0 + curl * along) - Math.sin(a0)) / curl;
+      const z = Math.abs(curl) < 1e-5 ? along * Math.sin(angle) : (Math.cos(a0) - Math.cos(a0 + curl * along)) / curl;
+      const rise = board ? 0 : 0.022 * (1 - Math.exp(-along / 0.06)) * Math.exp(-along / 0.22);
+      pos.setXYZ(k, side * x, yy, z - HINGE_SINK * hinge + rise * Math.cos(Math.PI * t) ** 2 * swell);
+    }
+    pos.needsUpdate = true; sheet.geometry.computeVertexNormals();
+    if (sheet.edge?.mesh.visible) sheet.edge.update();
+  }
+  for (const b of [leftBoard, rightBoard]) { skin(b, 0, true); b.mesh.position.z = -0.022; b.material.transparent = true; b.material.depthWrite = false; }
+  bend(leftBoard, -1, 0, true, 0, 1.012); bend(rightBoard, 1, 0, true, 0, 1.012);
+  leftSheet.mesh.position.z = rightSheet.mesh.position.z = 0.002; turning.mesh.position.z = 0.004;
+  // 넘어가는 페이지가 드리우는 그림자
+  const shadowMat = new ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: { extent: { value: 0 }, strength: { value: 0 }, leftPage: { value: 1 }, rightPage: { value: 1 }, leftZ: { value: 0 }, rightZ: { value: 0 }, leftSwell: { value: 1 }, rightSwell: { value: 1 } },
+    vertexShader: `varying vec2 paperUV; attribute float receiverSide; uniform float leftZ,rightZ,leftSwell,rightSwell;
+          void main(){paperUV=uv;vec3 p=position;float u=abs(p.x);
+          float rise=.022*(1.-exp(-u/.06))*exp(-u/.22);
+          float hinge=exp(-u/${HINGE_FALLOFF});p.y*=1.-2.*${HINGE_PINCH}*hinge/${PAGE_ASPECT};
+          p.z=(receiverSide<0.?leftZ:rightZ)-${HINGE_SINK}*hinge+rise*(receiverSide<0.?leftSwell:rightSwell)+.0007;
+          gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+    fragmentShader: `varying vec2 paperUV; uniform float extent,strength,leftPage,rightPage;
+          void main(){float x=paperUV.x*2.-1.;float e=abs(extent);
+          float y=abs((paperUV.y-.5)*${PAGE_ASPECT});float cy=max(0.,y-(${PAGE_ASPECT}/2.-${CORNER}));
+          float inset=${CORNER}-sqrt(max(0.,${CORNER * CORNER}-cy*cy));
+          if(abs(x)>1.-inset)discard;
+          float side=extent>=0.?step(0.,x)*rightPage:step(x,0.)*leftPage;
+          float penumbra=1.-smoothstep(max(0.,e-.1),e+.08,abs(x));
+          float ends=smoothstep(0.,.03,paperUV.y)*(1.-smoothstep(.97,1.,paperUV.y));
+          gl_FragColor=vec4(.06,.06,.06,strength*side*penumbra*ends);}`,
+  });
+  const shadowGeo = new PlaneGeometry(2, PAGE_ASPECT, SEG_X * 2 + 1, 1), sp = shadowGeo.attributes.position, su = shadowGeo.attributes.uv, side = new Float32Array(sp.count);
+  for (let k = 0; k < sp.count; k++) {
+    const col = k % (SEG_X * 2 + 2), right = col > SEG_X, x = right ? (col - SEG_X - 1) / SEG_X : col / SEG_X - 1;
+    sp.setX(k, x); su.setX(k, (x + 1) / 2); side[k] = right ? 1 : -1;
+  }
+  shadowGeo.setAttribute('receiverSide', new BufferAttribute(side, 1));
+  const shadow = new Mesh(shadowGeo, shadowMat);
+  book.add(shadow);
+  let shownTurn = -1;
+  function applyFrame(f) {
+    book.position.x = f.center;
+    leftBoard.mesh.visible = f.leftContact > 0; rightBoard.mesh.visible = f.rightContact > 0;
+    leftBoard.material.opacity = f.leftContact; rightBoard.material.opacity = f.rightContact;
+  }
+  function showRest(s) {
+    const f = restFrame(s);
+    applyFrame(f);
+    turning.mesh.visible = false; shadow.visible = false;
+    leftSheet.mesh.position.z = rightSheet.mesh.position.z = 0.002;
+    leftSheet.mesh.visible = s !== 0; rightSheet.mesh.visible = s !== spreads;
+    if (leftSheet.mesh.visible) { skin(leftSheet, s === spreads ? pages.length - 1 : 2 * s - 1, s === 1 || s === spreads); bend(leftSheet, -1, 0, s === 1 || s === spreads); }
+    if (rightSheet.mesh.visible) { skin(rightSheet, s === 0 ? 0 : 2 * s, s === 0 || s === spreads - 1); bend(rightSheet, 1, 0, s === 0 || s === spreads - 1); }
+    shownTurn = -1;
+    renderer.render(scene, camera);
+    return f;
+  }
+  function showTurn(s, progress, grab = 0) {
+    const t = MathUtils.clamp(progress, 0, 1), board = s === 0 || s === lastTurn;
+    if (shownTurn !== s) {
+      shownTurn = s;
+      leftSheet.mesh.visible = s > 0; rightSheet.mesh.visible = s < lastTurn;
+      if (leftSheet.mesh.visible) { skin(leftSheet, 2 * s - 1, isBoard(2 * s - 1)); bend(leftSheet, -1, 0, s === 1); }
+      if (rightSheet.mesh.visible) { skin(rightSheet, 2 * s + 2, isBoard(2 * s + 2)); bend(rightSheet, 1, 0, s === lastTurn - 1); }
+    }
+    leftSheet.mesh.visible = s > 0 && t < 1; rightSheet.mesh.visible = s < lastTurn && t > 0;
+    leftSheet.mesh.position.z = 0.002 - 0.004 * t; rightSheet.mesh.position.z = 0.002 - 0.004 * (1 - t);
+    const swellIn = (q) => { const z = MathUtils.clamp(q / 0.35, 0, 1); return z * z * (3 - 2 * z); };
+    if (s === 0 && rightSheet.mesh.visible && !isBoard(2 * s + 2)) bend(rightSheet, 1, 0, false, 0, 1, swellIn(t));
+    if (s === lastTurn && leftSheet.mesh.visible && !isBoard(2 * s - 1)) bend(leftSheet, -1, 0, false, 0, 1, swellIn(1 - t));
+    skin(turning, s * 2, board, s * 2 + 1);
+    turning.mesh.visible = true;
+    turning.mesh.position.z = 0.002 + 0.002 * Math.sin(Math.PI * t) ** 2;
+    bend(turning, 1, t, board, grab);
+    const f = turnFrame(frameIndex(s), 0, t, pages.length);
+    applyFrame(f);
+    shadow.visible = true;
+    const u = shadowMat.uniforms;
+    u.extent.value = Math.cos(Math.PI * t) - KEY_LIGHT.x * Math.sin(Math.PI * t);
+    u.strength.value = 0.075 * Math.sin(Math.PI * t) ** 2;
+    u.leftZ.value = leftSheet.mesh.position.z; u.rightZ.value = rightSheet.mesh.position.z;
+    u.leftSwell.value = isBoard(2 * s - 1) ? 0 : s === lastTurn ? swellIn(1 - t) : 1;
+    u.rightSwell.value = isBoard(2 * s + 2) ? 0 : s === 0 ? swellIn(t) : 1;
+    u.leftPage.value = leftSheet.mesh.visible ? 1 : 0; u.rightPage.value = rightSheet.mesh.visible ? 1 : 0;
+    renderer.render(scene, camera);
+    return f;
+  }
+  return {
+    showRest, showTurn,
+    refresh(indices) { for (const i of indices) textures[i]?.userData.repaint?.(); renderer.render(scene, camera); },
+    dispose() {
+      if (disposed) return; disposed = true;
+      for (const s of sheets) { s.edge?.dispose(); s.geometry.dispose(); s.material.dispose(); }
+      shadow.geometry.dispose(); shadowMat.dispose(); new Set(textures).forEach((t) => t.dispose()); grain.dispose();
+      renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove();
+    },
+  };
+}
+function bookMetrics(w, h) {
+  const portrait = w < 740, pageWidth = Math.floor(Math.max(1, Math.min((w - (portrait ? 24 : 70)) / 2, (h - 26) * 0.8, 480)));
+  return { width: w, height: h, portrait, pageWidth, pageHeight: Math.round(pageWidth / 0.8), spreadWidth: pageWidth * 2 };
+}
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const smoothstep01 = (t) => t * t * (3 - 2 * t);
+function createDesignBook(items) {
+  const d = document.createElement('dialog');
+  d.className = 'design-book';
+  d.setAttribute('aria-labelledby', 'design-book-title');
+  d.innerHTML = '<header class="design-book__bar"><button class="design-book__back" type="button">← Back to portfolio</button><h1 id="design-book-title">THE ACTIVITY BOOK</h1><span class="design-book__brand">조재휴</span></header><div class="design-book__rotate" hidden><svg viewBox="0 0 120 100" aria-hidden="true"><g class="rotate-phone"><rect x="40" y="15" width="40" height="70" rx="7"/><path d="M53 76h14"/></g><path d="M17 49a43 43 0 0 1 75-28m-1-14 2 16-16-1M103 51a43 43 0 0 1-75 28m1 14-2-16 16 1"/></svg><h2>Rotate your screen.</h2><p>Your activity book opens in landscape.</p><button type="button" class="design-book__portrait">Continue in portrait</button></div><div class="design-book__stage"><div class="design-book__reader" role="group" tabindex="0" aria-label="Activity book. Click or drag a page to turn." aria-describedby="design-book-hint"><div class="design-book__sources" aria-hidden="true"></div><div class="design-book__canvas"></div><div class="design-book__fallback"></div></div></div><footer class="design-book__help"><span class="design-book__count" role="status" aria-live="polite">Preparing the book…</span><p id="design-book-hint">Click right page: next · Left page: back · Drag or swipe to flip</p></footer>';
+  document.body.appendChild(d);
+  const stage = d.querySelector('.design-book__stage'), reader = d.querySelector('.design-book__reader'), sources = d.querySelector('.design-book__sources');
+  const canvasHost = d.querySelector('.design-book__canvas'), fallback = d.querySelector('.design-book__fallback'), count = d.querySelector('.design-book__count');
+  const back = d.querySelector('.design-book__back'), rotate = d.querySelector('.design-book__rotate'), reduced = reducedMotion();
+  let book3d = null, pages = [], spread = 0, lastSpread = 0, metrics = null, turn = null, drag = null, turnRaf = 0, videoRaf = 0, lastVideoPaint = 0, openToken = 0;
+  let closing = false, ready = false, returnFocus, rotateDone = null, resizeTimer = 0, allowPortrait = false;
+  function cover(front = false) {
+    const p = document.createElement('article');
+    p.className = 'book-page book-page--cover';
+    p.innerHTML = `<div class="mobile-book-cover"><img class="cover-stock-image" crossorigin="anonymous" src="${SKETCH.stock}" alt="">${front ? `<p class="book-cover__brand">조재휴 / 명지대학교 산업경영공학과</p><h2>WELCOME<br>TO MY<br>ACTIVITY BOOK.</h2><img class="book-cover__sticker" crossorigin="anonymous" src="${SKETCH.sticker}" alt="" width="720" height="720"><span class="book-cover__note">A FEW IDEAS, BROUGHT TO LIFE.</span>` : ''}</div>`;
+    return p;
+  }
+  function designPage(item, i) {
+    const p = document.createElement('article');
+    p.className = 'book-page';
+    const copy = item.description.split(/(?<=[.!?])\s+/).slice(0, 2).join(' '); // 원본: 첫 두 문장만
+    p.innerHTML = `<div class="book-page__content"><h2>${esc(item.title)}</h2>${!item.src ? '' : `<figure class="book-page__media">${item.video ? `<video crossorigin="anonymous" src="${item.src}" width="${item.width}" height="${item.height}" muted loop playsinline preload="metadata" aria-label="${esc(item.alt)}"></video>` : `<img crossorigin="anonymous" src="${item.src}" width="${item.width}" height="${item.height}" alt="${esc(item.alt)}" decoding="async" draggable="false">`}</figure>`}<p class="book-page__copy">${esc(copy)}</p><footer class="book-page__foot"><span>조재휴</span><span>${String(i + 1).padStart(2, '0')}</span></footer></div>`;
+    return p;
+  }
+  const visiblePages = () => spread === 0 ? [0] : spread === lastSpread ? [pages.length - 1] : [spread * 2 - 1, spread * 2];
+  const pauseVideos = () => d.querySelectorAll('video').forEach((v) => v.pause());
+  const stopVideoLoop = () => { cancelAnimationFrame(videoRaf); videoRaf = 0; };
+  function syncVideos() {
+    stopVideoLoop();
+    if (!pages.length) return;
+    const vis = visiblePages();
+    pages.forEach((p, i) => p.querySelectorAll('video').forEach((v) => { vis.includes(i) && ready && !closing && !turn && !document.hidden && !reduced.matches ? v.play().catch(() => {}) : v.pause(); }));
+    if (!book3d || !ready || closing || document.hidden || turn || reduced.matches) return;
+    const withVideo = vis.filter((i) => pages[i]?.querySelector('video'));
+    if (!withVideo.length) return;
+    const loop = (now) => { // 비디오 페이지는 15fps로 텍스처 갱신
+      videoRaf = 0;
+      if (!d.open || !ready || closing || turn || document.hidden) return;
+      if (now - lastVideoPaint >= 1000 / 15) { book3d?.refresh(withVideo); lastVideoPaint = now; }
+      videoRaf = requestAnimationFrame(loop);
+    };
+    videoRaf = requestAnimationFrame(loop);
+  }
+  function renderFallback() {
+    fallback.querySelectorAll('video').forEach((v) => v.pause());
+    fallback.replaceChildren(...visiblePages().map((i) => pages[i].cloneNode(true)));
+    fallback.classList.toggle('is-closed', visiblePages().length === 1);
+    if (!reduced.matches && !closing) fallback.querySelectorAll('video').forEach((v) => v.play().catch(() => {}));
+  }
+  function showSpread() {
+    if (!pages.length) return;
+    book3d?.showRest(spread);
+    if (!book3d) renderFallback();
+    count.textContent = spread === 0 ? 'Front cover' : spread === lastSpread ? 'Back cover' : spread === 1 ? 'Inside cover · Activity 01' : (() => { const a = String(spread * 2 - 2).padStart(2, '0'), b = String(Math.min(items.length, spread * 2 - 1)).padStart(2, '0'); return a === b ? `Activity ${a}` : `Activities ${a}–${b}`; })();
+    syncVideos();
+  }
+  function animateTurn(state, to, duration = 1250) {
+    cancelAnimationFrame(turnRaf); turn = state; pauseVideos(); stopVideoLoop();
+    const t0 = performance.now(), from = state.progress;
+    return new Promise((resolve) => {
+      state.resolve = resolve;
+      const step = (now) => {
+        const k = reduced.matches || !book3d ? 1 : Math.min(1, (now - t0) / Math.max(180, duration * Math.abs(to - from)));
+        state.progress = from + (to - from) * smoothstep01(k);
+        book3d?.showTurn(state.lower, state.progress, state.grab);
+        if (k < 1) turnRaf = requestAnimationFrame(step);
+        else { turnRaf = 0; spread = state.lower + (to === 1 ? 1 : 0); turn = null; showSpread(); resolve(); }
+      };
+      turnRaf = requestAnimationFrame(step);
+    });
+  }
+  function flip(dir, duration = 1250) {
+    if (!ready || turn || closing) return Promise.resolve();
+    const next = spread + dir;
+    if (next < 0 || next > lastSpread) return Promise.resolve();
+    return animateTurn({ lower: Math.min(spread, next), progress: dir > 0 ? 0 : 1, grab: 0 }, dir > 0 ? 1 : 0, duration);
+  }
+  function cancelTurn() { cancelAnimationFrame(turnRaf); turnRaf = 0; turn?.resolve?.(); turn = null; drag = null; }
+  function layout() {
+    if (!d.open || closing || d.classList.contains('is-waiting') || !pages.length) return;
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h || (metrics?.width === w && metrics?.height === h)) return;
+    cancelTurn();
+    metrics = bookMetrics(w, h);
+    d.style.setProperty('--book-page-width', `${metrics.pageWidth}px`);
+    d.style.setProperty('--book-page-height', `${metrics.pageHeight}px`);
+    d.style.setProperty('--book-spread-width', `${metrics.spreadWidth}px`);
+    book3d?.dispose(); book3d = null;
+    try { book3d = createBookScene(canvasHost, metrics.pageWidth, metrics.pageHeight, pages); } catch (e) { console.warn('Using the accessible book view.', e); }
+    d.classList.toggle('has-book-renderer', !!book3d);
+    showSpread();
+  }
+  const ro = new ResizeObserver(() => { clearTimeout(resizeTimer); resizeTimer = setTimeout(layout, 150); });
+  async function waitForLandscape() {
+    if (!isTouchPortrait() || allowPortrait) return;
+    d.classList.add('is-waiting'); rotate.hidden = false;
+    await new Promise((resolve) => {
+      const done = () => { window.removeEventListener('resize', check); rotateDone = null; resolve(); };
+      const check = () => { if (!isTouchPortrait() || allowPortrait || !d.open || closing) done(); };
+      rotateDone = done; window.addEventListener('resize', check); check();
+    });
+    rotate.hidden = true; d.classList.remove('is-waiting');
+  }
+  d.querySelector('.design-book__portrait').addEventListener('click', () => { allowPortrait = true; rotateDone?.(); });
+  async function open() {
+    if (d.open || closing) return;
+    const token = ++openToken;
+    returnFocus = document.activeElement; ready = false; spread = 0; allowPortrait = false; metrics = null;
+    d.classList.remove('is-presented');
+    d.showModal();
+    back.focus({ preventScroll: true });
+    await waitForLandscape();
+    if (!d.open || closing || token !== openToken) return;
+    pages = [cover(true), cover(), ...items.map(designPage)];
+    if (pages.length % 2) { const blank = document.createElement('article'); blank.className = 'book-page'; pages.push(blank); }
+    pages.push(cover(), cover());
+    lastSpread = pages.length / 2;
+    sources.replaceChildren(...pages);
+    await Promise.all([document.fonts.ready, preloadSketchbook('high'), ...pages.flatMap((p) => [...p.querySelectorAll('img')].map((i) => i.decode().catch(() => {})))]);
+    if (!d.open || closing || token !== openToken) return;
+    layout(); ro.observe(stage); ready = true; showSpread();
+    d.classList.add('is-presented');
+    await new Promise((r) => setTimeout(r, reduced.matches ? 0 : 2600));
+    if (!d.open || closing || token !== openToken || spread !== 0 || turn) return;
+    await flip(1, 1900);
+  }
+  async function close() {
+    if (!d.open || closing) return;
+    closing = true; openToken++; rotateDone?.(); ro.disconnect(); clearTimeout(resizeTimer); cancelTurn(); pauseVideos(); stopVideoLoop();
+    if (book3d && spread > 0 && spread < lastSpread && !reduced.matches) { spread = 1; book3d.showRest(1); await animateTurn({ lower: 0, progress: 1, grab: 0 }, 0, 1000); }
+    ready = false; book3d?.dispose(); book3d = null;
+    sources.replaceChildren(); fallback.replaceChildren(); pages = []; metrics = null;
+    d.close();
+    await exitGalleryFullscreen();
+    document.body.classList.remove('is-gallery-open');
+    closing = false;
+    window.dispatchEvent(new Event('resize'));
+    if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
+  }
+  back.addEventListener('click', close);
+  d.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+  d.addEventListener('keydown', (e) => { if (['ArrowRight', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); flip(e.key === 'ArrowRight' ? 1 : -1); } });
+  reader.addEventListener('pointerdown', (e) => {
+    if (!ready || closing || turn || !e.isPrimary || ![0, 2].includes(e.button)) return;
+    e.preventDefault();
+    const b = reader.getBoundingClientRect();
+    const dir = spread === 0 ? 1 : spread === lastSpread ? -1 : e.clientX > b.left + b.width / 2 ? 1 : -1;
+    if (spread + dir < 0 || spread + dir > lastSpread) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, direction: dir, moved: false };
+    reader.setPointerCapture(e.pointerId);
+  });
+  reader.addEventListener('pointermove', (e) => {
+    if (drag?.id !== e.pointerId || !book3d || reduced.matches) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) < 6) return;
+    drag.moved = true; pauseVideos(); stopVideoLoop();
+    turn ??= { lower: Math.min(spread, spread + drag.direction), progress: drag.direction > 0 ? 0 : 1, grab: 0 };
+    const amt = Math.max(0, Math.min(1, -dx * drag.direction / (metrics.pageWidth * 2)));
+    turn.progress = drag.direction > 0 ? amt : 1 - amt;
+    turn.grab = 1 - 2 * (drag.y - reader.getBoundingClientRect().top) / metrics.pageHeight;
+    book3d.showTurn(turn.lower, turn.progress, turn.grab);
+  });
+  function release(e, cancelled = false) {
+    if (drag?.id !== e.pointerId) return;
+    const g = drag; drag = null;
+    if (reader.hasPointerCapture(e.pointerId)) reader.releasePointerCapture(e.pointerId);
+    if (!g.moved) { if (!cancelled) flip(g.direction); return; }
+    if (!turn) return;
+    const done = g.direction > 0 ? turn.progress : 1 - turn.progress, commit = !cancelled && done > 0.15;
+    animateTurn(turn, commit ? (g.direction > 0 ? 1 : 0) : (g.direction > 0 ? 0 : 1));
+  }
+  reader.addEventListener('pointerup', (e) => release(e));
+  reader.addEventListener('pointercancel', (e) => release(e, true));
+  reader.addEventListener('lostpointercapture', (e) => { if (drag) release(e, true); });
+  reader.addEventListener('contextmenu', (e) => e.preventDefault());
+  reader.addEventListener('dragstart', (e) => e.preventDefault());
+  document.addEventListener('visibilitychange', syncVideos);
+  reduced.addEventListener('change', () => { cancelTurn(); showSpread(); });
+  return { open, close };
+}
+
+/* =====================================================================
+   5-9. 잔디 셰이더 (원본 GLSL 그대로)
+   ===================================================================== */
+const GRASS_VERT = `#include <common>
+#include <shadowmap_pars_vertex>
+uniform float uPlanetRadius;
+uniform float uTime, uGrassChunkSize, uGrassWidth, uGrassHeight, uLeanFactor;
+uniform float uWindStrength, uWindSpeed, uWindDirection, uWindScale;
+uniform float uCircleRadiusFactor, uNoiseStrength, uNoiseScale, uGrassFadeOffset;
+uniform float uFlowersEnabled, uFlowerDensity, uFlowerNoiseScale, uFlowerHeightBoost, uFlowerTipStart, uFlowerBaseScale, uFlowerExpand;
+uniform sampler2D uPerlin, uNoiseTexture, uTrailTexture;
+uniform vec3 uBallPosition, uCircleCenter;
+attribute vec3 aInstancePosition;
+attribute vec2 aTuftVariation;
+attribute float aStoneInfluence;
+attribute float aTentClearance;
+varying vec2 vUv, vGlobalUV;
+varying vec2 vWorldXZ;
+varying float vFade, vTrail, vRandom, vFlower;
+
+void main() {
+    vUv = vec2(uv.x, 1.0 - uv.y);
+    vec3 root = (modelMatrix * vec4(aInstancePosition, 1.0)).xyz;
+    vec3 normal=normalize(root-vec3(0.,-uPlanetRadius,0.));
+    vFade=1.-aTentClearance;
+    vec3 eye=cameraPosition-vec3(0.,-uPlanetRadius,0.);
+    if(vFade<=0.||dot(normal,normalize(eye))<uPlanetRadius/length(eye)-.12){gl_Position=vec4(2.,2.,2.,1.);return;}
+    vGlobalUV = (100.0 - root.xz) / 100.0;
+    float perlin = texture2D(uPerlin, vGlobalUV * (1.5 + uWindScale)).r;
+    vRandom = fract(sin(dot(root.xz * (1.0 + uFlowerNoiseScale), vec2(12.9898, 78.233))) * 43758.5453);
+    vFlower = uFlowersEnabled * (1.0 - step(uFlowerDensity, vRandom));
+    vec3 p = position;
+    float c = cos(aTuftVariation.x), s = sin(aTuftVariation.x);
+    p.xz = mat2(c, -s, s, c) * p.xz * (uGrassWidth / 0.15);
+    p.xz *= mix(1.0, uFlowerBaseScale + smoothstep(uFlowerTipStart, 1.0, vUv.y) * (uFlowerExpand - 1.0) * 0.1, vFlower);
+    float trail = 0.;
+    float flatten = max(aStoneInfluence, trail * 0.7);
+    p.y *= uGrassHeight * aTuftVariation.y * (0.8 + perlin * 0.2) * mix(1.0, 0.18, flatten);
+    p.y += vFlower * uFlowerHeightBoost * vUv.y * (1.0 - flatten);
+    vec2 direction = vec2(cos(uWindDirection), sin(uWindDirection));
+    float noise = texture2D(uPerlin, vGlobalUV + uTime * 0.001 * uWindSpeed).g;
+    float wave = sin(50.0 * dot(direction, vGlobalUV) + noise * 5.5 + uTime * uWindSpeed);
+    p.xz += direction * wave * 0.14 * uWindStrength * vUv.y * (1.0 + uLeanFactor);
+    vec3 tangent=normalize(cross(abs(normal.y)>.95?vec3(0.,0.,1.):vec3(0.,1.,0.),normal));
+    vec3 bitangent=cross(tangent,normal);
+    vec3 world=root+tangent*p.x+normal*p.y+bitangent*p.z;
+    vWorldXZ = world.xz;
+    vTrail = trail;
+    vec4 worldPosition = vec4(world, 1.);
+    vec3 transformedNormal = mat3(viewMatrix) * normal;
+    #include <shadowmap_vertex>
+    gl_Position = projectionMatrix * viewMatrix * vec4(world, 1.0);
+}
+`;
+const GRASS_FRAG = `#include <common>
+#include <packing>
+uniform bool receiveShadow;
+#include <shadowmap_pars_fragment>
+#include <shadowmask_pars_fragment>
+uniform sampler2D uMask, uPerlin;
+uniform vec3 uGrassBaseColor, uGrassTopColor, uFlowerColorA, uFlowerColorB, uFlowerColorC, uFlowerColorD;
+uniform float uPixelSize, uFlowerTipStart;
+uniform int uDitherMode;
+varying vec2 vUv, vGlobalUV;
+varying vec2 vWorldXZ;
+uniform vec3 uFirePit;
+varying float vFade, vTrail, vRandom, vFlower;
+void main() {
+    vec2 pitOffset = vWorldXZ - uFirePit.xy;
+    if (texture2D(uMask, vUv).r < 0.25) discard;
+    vec2 cell = mod(floor(gl_FragCoord.xy / max(uPixelSize, 1.0)), 2.0);
+    float threshold = uDitherMode == 1 ? (cell.x + cell.y * 2.0 + 0.5) * 0.25 : (cell.x == cell.y ? 0.25 : 0.75);
+    if (vFade < threshold) discard;
+    float variation = texture2D(uPerlin, vGlobalUV * 1.5).r;
+    vec3 tip = mix(uGrassTopColor, uGrassBaseColor * 0.85, variation * 0.35);
+    vec3 color = mix(uGrassBaseColor * 0.7, tip, smoothstep(0.0, 0.9, vUv.y));
+    float flowers = vFlower * smoothstep(max(0.9, uFlowerTipStart), 1.0, vUv.y);
+    float colorChoice = fract(vRandom * 37.0);
+    vec3 flowerColor = colorChoice < 0.25 ? uFlowerColorA : colorChoice < 0.5 ? uFlowerColorB : colorChoice < 0.75 ? uFlowerColorC : uFlowerColorD;
+    color = mix(color, flowerColor, flowers);
+    color *= mix(1.0, 0.8, clamp(vTrail, 0.0, 1.0));
+    color *= mix(.42, 1., getShadowMask());
+    gl_FragColor = vec4(color, 1.0);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+}
+`;
+
+/* =====================================================================
+   5-10. 모바일(세로) 360° 궤도 카메라 / TV 포커스 카메라
+   ===================================================================== */
+function orbitPose(progress, aspect) {
+  const a = progress * Math.PI * 2, r = Math.max(9.6, 2.4 / (Math.tan(22 * Math.PI / 180) * aspect)), cz = Math.cos(a);
+  return { position: [Math.sin(a) * r, 3.65, cz * r], target: [0, 2.1, 0], frontVisible: cz > 0.45, rearVisible: cz < -0.55 };
+}
+function screenFramingPose(mesh, camera) {
+  mesh.updateWorldMatrix(true, false);
+  mesh.geometry.computeBoundingBox();
+  const box = mesh.geometry.boundingBox, center = mesh.localToWorld(box.getCenter(new Vector3()));
+  const ws = mesh.getWorldScale(new Vector3()), size = box.getSize(new Vector3());
+  const tanHalf = Math.tan(MathUtils.degToRad(camera.fov / 2));
+  const dist = Math.max(size.y * ws.y, size.z * ws.z / camera.aspect) * 1.18 / tanHalf;
+  const normal = new Vector3(1, 0, 0).transformDirection(mesh.matrixWorld);
+  const position = center.clone().addScaledVector(normal, dist);
+  const quaternion = new Quaternion().setFromRotationMatrix(new Matrix4().lookAt(position, center, new Vector3(0, 1, 0)));
+  return { position, quaternion };
+}
+function createTvFocus({ camera, hero, container, canvas, getTv, reduced }) {
+  const backBtn = document.createElement('button');
+  backBtn.className = 'world-tv-back'; backBtn.type = 'button'; backBtn.hidden = true; backBtn.textContent = '← Back to the scene';
+  hero.appendChild(backBtn);
+  const ray = new Raycaster(), ndc = new Vector2();
+  let active = false, leaving = false, tween = null, saved = null, focusBefore = null;
+  const pose = () => ({ position: camera.position.clone(), quaternion: camera.quaternion.clone() });
+  function hit(e) {
+    const tv = getTv();
+    if (!tv || active || hero.inert || document.querySelector('dialog[open]')) return false;
+    const b = canvas.getBoundingClientRect();
+    ndc.set((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2);
+    ray.setFromCamera(ndc, camera);
+    return ray.intersectObject(tv, true).length > 0;
+  }
+  const tweenTo = (to) => { tween = { from: pose(), to, start: performance.now() }; };
+  function enter() {
+    const screen = getTv()?.getObjectByName('screenInterface');
+    if (!screen || active || hero.inert) return;
+    saved = pose(); focusBefore = document.activeElement; active = true; leaving = false;
+    tweenTo(screenFramingPose(screen, camera));
+    document.body.classList.add('is-tv-focused');
+    backBtn.hidden = false; backBtn.focus({ preventScroll: true });
+  }
+  function leave() { if (!active || leaving) return; leaving = true; tweenTo(saved); }
+  // 1650ms, smootherstep t³(10 + t(−15 + 6t))
+  function update(now) {
+    if (!tween) return false;
+    const t = reduced.matches ? 1 : MathUtils.clamp((now - tween.start) / 1650, 0, 1);
+    const k = t * t * t * (10 + t * (-15 + 6 * t));
+    camera.position.lerpVectors(tween.from.position, tween.to.position, k);
+    camera.quaternion.slerpQuaternions(tween.from.quaternion, tween.to.quaternion, k);
+    camera.updateMatrixWorld();
+    if (t === 1) {
+      tween = null;
+      if (leaving) { active = false; leaving = false; backBtn.hidden = true; document.body.classList.remove('is-tv-focused'); if (focusBefore?.isConnected) focusBefore.focus({ preventScroll: true }); }
+    }
+    return true;
+  }
+  function reframe() {
+    if (!active) return;
+    saved = pose();
+    const p = leaving ? saved : screenFramingPose(getTv().getObjectByName('screenInterface'), camera);
+    camera.position.copy(p.position); camera.quaternion.copy(p.quaternion); camera.updateMatrixWorld();
+    tween = null;
+    if (leaving) { active = false; leaving = false; backBtn.hidden = true; document.body.classList.remove('is-tv-focused'); }
+  }
+  canvas.addEventListener('click', (e) => { if (hit(e)) enter(); });
+  container.addEventListener('keydown', (e) => {
+    if (e.target !== container && e.target !== canvas) return;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enter(); }
+  });
+  hero.addEventListener('keydown', (e) => { if (active && e.key === 'Escape') { e.preventDefault(); leave(); } });
+  backBtn.addEventListener('click', leave);
+  return { get active() { return active; }, hit, update, reframe };
+}
+
+/* =====================================================================
+   5-11. 구형(반지름 18) 월드: 신호등·이정표·잔디·Sprout
+   ===================================================================== */
+const PLANET_R = 18, PLANET_CENTER = new Vector3(0, -PLANET_R, 0), UP = new Vector3(0, 1, 0);
+// 평면 좌표 (x,z) → 구 표면 위치/회전
+function onSphere(x, z) {
+  const d = Math.hypot(x, z), ang = d / PLANET_R;
+  const n = new Vector3(d ? Math.sin(ang) * x / d : 0, Math.cos(ang), d ? Math.sin(ang) * z / d : 0);
+  return { position: n.clone().multiplyScalar(PLANET_R).add(PLANET_CENTER), quaternion: new Quaternion().setFromUnitVectors(UP, n) };
+}
+// 모델을 바닥 중심 기준으로 옮기고 높이를 맞춘 래퍼
+function normalizeModel(obj, height) {
+  obj.updateMatrixWorld(true);
+  const box = new Box3().setFromObject(obj), size = box.getSize(new Vector3()), center = box.getCenter(new Vector3()), factor = height / size.y;
+  const wrapper = new Group();
+  obj.position.sub(new Vector3(center.x, box.min.y, center.z));
+  wrapper.add(obj); wrapper.scale.setScalar(factor);
+  return { wrapper, factor, bounds: box };
+}
+// 표지판 글자 텍스처 (1024×490 박스형 / 1024×200 투명)
+function signTexture(lines, boxed = false, existing = null) {
+  const c = existing?.image || document.createElement('canvas');
+  if (!existing) { c.width = 1024; c.height = boxed ? 490 : 200; }
+  const g = c.getContext('2d');
+  g.clearRect(0, 0, c.width, c.height);
+  if (boxed) {
+    g.fillStyle = '#1f6043'; g.fillRect(0, 0, c.width, c.height);
+    g.strokeStyle = '#f5f4e6'; g.lineWidth = 12; g.beginPath(); g.roundRect(22, 22, 980, 446, 20); g.stroke();
+  }
+  g.fillStyle = '#fff9df'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = `700 ${boxed ? 90 : 130}px Arial, sans-serif`;
+  lines.forEach((t, i) => g.fillText(t, 512, (i + 0.5) * c.height / lines.length, 900));
+  const tex = existing || new CanvasTexture(c);
+  tex.needsUpdate = true; tex.colorSpace = SRGBColorSpace; tex.anisotropy = 2;
+  return tex;
+}
+function createWorld({ scene, camera, renderer, loader, container, hero, onDesigns, onProjects, onContact }) {
+  const root = new Group(); root.name = 'portfolio-spherical-world'; scene.add(root);
+  const reduced = reducedMotion();
+  let welcomeScramble = null, instructionScramble = null, welcomeStart = null;
+  function startWelcome() { welcomeStart = performance.now(); welcomeScramble?.start(welcomeStart); instructionScramble?.start(welcomeStart); }
+  const planet = new Mesh(new SphereGeometry(PLANET_R, 96, 64), new MeshStandardMaterial({ color: '#85793e', roughness: 1 }));
+  planet.position.copy(PLANET_CENTER); planet.receiveShadow = true; root.add(planet);
+
+  const ui = document.createElement('div');
+  ui.className = 'world-ui';
+  ui.innerHTML = '<p class="world-scroll-hint">SCROLL TO MEET SPROUT <span aria-hidden="true">↓</span></p><aside class="sprout-message" hidden><strong>SPROUT <span>/ GUIDE</span></strong><p>안녕하세요, 저는 Sprout예요. 조재휴의 포트폴리오에 와 주셔서 고마워요. 이정표와 TV를 눌러 더 둘러보세요.</p></aside>';
+  hero.appendChild(ui);
+  const sproutMsg = ui.querySelector('.sprout-message'), hint = ui.querySelector('.world-scroll-hint');
+  const hits = [];
+  // progress = 실제 진행도(E), target = 목표 진행도(w). 데스크톱 0(정면)..1(후면)
+  let progress = 0, target = 0, lastNow = 0, grassMat = null, sprout = null, spine = null, leftArm = null, rightArm = null, armBase = null;
+  let viewW = 1, viewH = 1, head = null, hips = null, hipsBase = null, waveAt = -Infinity, rearSeen = false, lastShadow = 0;
+  const signboards = [];
+  let traffic = null, trafficScale = 1, tvParent = null, tv = null, wasPortrait = null, drag = null, swallowClickUntil = 0;
+  const LANE = 0.15;
+  const isPortrait = () => camera.aspect < 0.8;
+  const wave = () => { waveAt = performance.now(); };
+  const tmp = new Vector3();
+  const focus = createTvFocus({ camera, hero, container, canvas: renderer.domElement, getTv: () => tv, reduced });
+  const blocked = () => focus.active || hero.inert || document.hidden || !!document.querySelector('dialog[open]');
+  const place = (obj, x, z, rot = 0) => {
+    const s = onSphere(x, z);
+    obj.position.copy(s.position);
+    obj.quaternion.copy(s.quaternion).multiply(new Quaternion().setFromAxisAngle(UP, rot));
+    root.add(obj); return obj;
+  };
+  function addHit(mesh, label, onClick, mode = 'both', rear = false) {
+    const b = document.createElement('button');
+    b.className = 'world-sign-hit'; b.type = 'button';
+    b.setAttribute('aria-label', label); b.title = label;
+    b.addEventListener('click', onClick);
+    ui.appendChild(b);
+    hits.push({ mesh, button: b, mode, rear });
+    return b;
+  }
+  async function build() {
+    const [trafficGltf, signGltf, grassGltf, grassMask, perlin] = await Promise.all([
+      loader.loadAsync(asset('/spherical/traffic-light.glb')),
+      loader.loadAsync(asset('/spherical/navigation-sign.glb')),
+      loader.loadAsync(asset('/spherical/grass.glb')),
+      new TextureLoader().loadAsync(asset('/spherical/grass-mask.webp')),
+      new TextureLoader().loadAsync(asset('/spherical/perlinnoise.webp')),
+    ]);
+    const plane = trafficGltf.scene.getObjectByName('Plane');
+    if (!plane) throw new Error('Traffic light welcome Plane was not found.');
+    plane.geometry = new PlaneGeometry(2.724, 1.304);
+    plane.scale.set(1, 1, 1); plane.rotation.set(0, -Math.PI / 2, 0);
+    plane.material = new MeshBasicMaterial({ map: signTexture(['WELCOME TO', 'MY PORTFOLIO'], true), side: DoubleSide, toneMapped: false });
+    welcomeScramble = createScramble(['WELCOME TO', 'MY PORTFOLIO'], (l) => signTexture(l, true, plane.material.map), reduced);
+    if (welcomeStart !== null) welcomeScramble.start(welcomeStart);
+    const t = normalizeModel(trafficGltf.scene, 4.4);
+    traffic = place(t.wrapper, 0, LANE, Math.PI / 2); trafficScale = t.factor;
+    // "CLICK TV" ↔ "CLICK SIGNBOARD" 보조 표지판 (8초 로테이션)
+    const instr = plane.clone(); instr.name = 'tv-navigation-instruction';
+    const k = 0.8, yaw = MathUtils.degToRad(-25);
+    instr.scale.setScalar(k); instr.rotation.y += yaw;
+    instr.position.z -= 1.362 + 1.362 * k * Math.cos(yaw);
+    instr.position.x -= 1.362 * k * Math.sin(yaw);
+    instr.position.y -= 1;
+    instr.material = new MeshBasicMaterial({ map: signTexture(['CLICK TV'], true), side: DoubleSide, toneMapped: false });
+    plane.parent.add(instr);
+    instructionScramble = createScramble([['CLICK TV'], ['CLICK SIGNBOARD']], (l) => signTexture(l, true, instr.material.map), reduced);
+    if (welcomeStart !== null) instructionScramble.start(welcomeStart);
+    trafficGltf.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    addHit(plane, 'Welcome to my portfolio. Return to the front view.', () => { target = isPortrait() ? Math.round(progress) : 0; });
+
+    const actions = [onDesigns, onProjects, onContact], labels = ['ACTIVITIES', 'PROJECTS', 'CONTACT'];
+    function addSignboard(mode, x, z, height, words, actionIdx) {
+      const n = normalizeModel(signGltf.scene.clone(true), height);
+      const obj = place(n.wrapper, x, z);
+      signboards.push({ object: obj, mode, baseScale: n.factor });
+      const plank = obj.getObjectByName('Object_4');
+      if (!plank) throw new Error('Navigation sign plank mesh was not found.');
+      words.forEach((w, i) => {
+        const label = new Mesh(new PlaneGeometry(1.68, 0.34), new MeshBasicMaterial({ map: signTexture([w]), transparent: true, alphaTest: 0.05, depthWrite: false, toneMapped: false }));
+        label.position.set(0, [2.36, 1.9, 1.46][i], 0.146);
+        plank.add(label);
+        const a = actionIdx[i];
+        if (a !== undefined) addHit(label, labels[a], actions[a], mode).classList.add('world-sign-hit--plank');
+      });
+      obj.traverse((o) => { if (o.isMesh && !o.material.transparent) o.castShadow = true; });
+    }
+    addSignboard('both', 2.05, LANE, 2.45, labels, [0, 1, 2]);
+
+    // 잔디: 피보나치 분포 11000개(폭<700px: 6500) 인스턴스, 반경 .62rad 캡
+    const src = grassGltf.scene.getObjectByName('GrassLOD01') || grassGltf.scene.getObjectByName('Grass.LOD01');
+    if (!src?.geometry) throw new Error('Emberwoods grass LOD01 was not found.');
+    const g = src.geometry.clone();
+    g.computeBoundingBox();
+    g.translate(0, -g.boundingBox.min.y, 0);
+    g.scale(5, 1 / (g.boundingBox.max.y - g.boundingBox.min.y), 5);
+    const geo = new InstancedBufferGeometry().copy(g);
+    g.dispose();
+    const N = window.innerWidth < 700 ? 6500 : 11000;
+    const pos = new Float32Array(N * 3), variation = new Float32Array(N * 2), clearance = new Float32Array(N);
+    const clearings = [onSphere(0, LANE), onSphere(-2.1, LANE), onSphere(-1.65, LANE), onSphere(2.05, LANE), onSphere(1.45, LANE), onSphere(0, -2.3), onSphere(-1.55, LANE), onSphere(0.75, -1.6), onSphere(-1.15, -1.6)].map((s) => s.position);
+    const radii = [0.7, 1.25, 1.25, 0.6, 0.6, 0.55, 0.6, 1.05, 0.55];
+    for (let i = 0; i < N; i++) {
+      const y = 1 - (1 - Math.cos(0.62)) * (i + 0.5) / N, theta = i * Math.PI * (3 - Math.sqrt(5)), r = Math.sqrt(1 - y * y);
+      const p = new Vector3(Math.cos(theta) * r, y, Math.sin(theta) * r).multiplyScalar(PLANET_R).add(PLANET_CENTER);
+      pos.set(p.toArray(), i * 3);
+      variation.set([theta, 0.58 + i * 37 % 101 / 115], i * 2);
+      if (clearings.some((c, j) => c.distanceTo(p) < radii[j])) clearance[i] = 1;
+    }
+    geo.instanceCount = N;
+    geo.setAttribute('aInstancePosition', new InstancedBufferAttribute(pos, 3));
+    geo.setAttribute('aTuftVariation', new InstancedBufferAttribute(variation, 2));
+    geo.setAttribute('aTentClearance', new InstancedBufferAttribute(clearance, 1));
+    geo.setAttribute('aStoneInfluence', new InstancedBufferAttribute(new Float32Array(N), 1));
+    perlin.wrapS = perlin.wrapT = RepeatWrapping;
+    const uniforms = Object.fromEntries(Object.entries({
+      uPlanetRadius: PLANET_R, uTime: 0, uGrassWidth: 0.045, uGrassHeight: 0.45, uLeanFactor: 0.1, uWindStrength: 0.32, uWindSpeed: 1.2,
+      uWindDirection: 0.6, uWindScale: 0.5, uFlowerNoiseScale: 0.7, uFlowersEnabled: 1, uFlowerDensity: 0.025, uFlowerHeightBoost: 0.015,
+      uFlowerTipStart: 0.9, uFlowerBaseScale: 1, uFlowerExpand: 1.1, uPixelSize: 1, uDitherMode: 0,
+    }).map(([k2, v]) => [k2, { value: v }]));
+    Object.assign(uniforms, { uMask: { value: grassMask }, uPerlin: { value: perlin }, uFirePit: { value: new Vector3() }, uGrassBaseColor: { value: new Color('#315924') }, uGrassTopColor: { value: new Color('#769744') } });
+    ['#f1e1a1', '#dce8ba', '#b3ca73', '#e6c99b'].forEach((c, i) => { uniforms[`uFlowerColor${'ABCD'[i]}`] = { value: new Color(c) }; });
+    grassMat = new ShaderMaterial({ uniforms: { ...UniformsUtils.clone(UniformsLib.lights), ...uniforms }, lights: true, vertexShader: GRASS_VERT, fragmentShader: GRASS_FRAG, side: DoubleSide });
+    const grass = new Mesh(geo, grassMat);
+    grass.name = 'emberwoods-fluffy-grass'; grass.receiveShadow = true; grass.frustumCulled = false;
+    root.add(grass);
+    layoutObjects();
+    renderer.shadowMap.needsUpdate = true;
+  }
+  const ready = build();
+  const sproutReady = ready.then(async () => {
+    const vrm = await loader.loadAsync(asset('/spherical/sprout.vrm'));
+    const n = normalizeModel(vrm.scene, 2.1);
+    sprout = place(n.wrapper, 0, -2.3, 0);
+    vrm.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.material = o.material.clone(); o.material.color.multiplyScalar(0.88); } });
+    spine = vrm.scene.getObjectByName('Spine2'); leftArm = vrm.scene.getObjectByName('LeftArm'); rightArm = vrm.scene.getObjectByName('RightArm');
+    if (leftArm) leftArm.rotation.z = 1.18;
+    if (rightArm) rightArm.rotation.z = -1.18;
+    armBase = [leftArm?.rotation.clone(), rightArm?.rotation.clone()];
+    head = vrm.scene.getObjectByName('Head'); hips = vrm.scene.getObjectByName('Hips'); hipsBase = hips?.position.clone();
+    const anchor = new Object3D(); anchor.position.y = 1.05 / sprout.scale.y; sprout.add(anchor);
+    layoutObjects();
+    addHit(anchor, 'Say hello to Sprout', wave, 'both', true).classList.add('world-sprout-hit');
+    renderer.shadowMap.needsUpdate = true;
+  });
+  sproutReady.catch((e) => { console.error('Unable to load Sprout.', e); hint.textContent = 'EXPLORE THE SIGNS · DRAG OR SCROLL TO TURN'; });
+
+  function layoutObjects() {
+    const p = isPortrait(), x = p ? 0.75 : -2.1, y = onSphere(p ? -1.55 : x, LANE).position.y;
+    if (tvParent) { tvParent.position.copy(p ? onSphere(x, -1.6).position : new Vector3(x, y, LANE)); tvParent.quaternion.identity(); }
+    if (tv) { tv.scale.setScalar(p ? 2.15 : 2.65); tv.position.set(0, 0, 0); tv.rotation.set(0, p ? Math.PI / 6 : -Math.PI / 2, 0); }
+    if (traffic) {
+      const s = trafficScale * (p ? 1.04 : 1);
+      traffic.position.set(p ? x : 0, y, LANE); traffic.rotation.set(0, Math.PI / 2, 0); traffic.scale.set(s, s * (p ? 1.2 : 1.1), s);
+    }
+    signboards.forEach(({ object, baseScale }) => { object.position.set(p ? -1.4 : 2.05, y, LANE); object.quaternion.identity(); object.scale.setScalar(baseScale * (p ? 2.8 / 2.45 : 1)); object.visible = true; });
+    if (sprout) sprout.position.copy(onSphere(p ? -1.15 : 0, p ? -1.6 : -2.3).position);
+  }
+  function layout(tvObj, parent) {
+    viewW = container.clientWidth || window.innerWidth;
+    viewH = container.clientHeight || window.innerHeight;
+    camera.aspect = viewW / viewH;
+    if (wasPortrait !== null && wasPortrait !== isPortrait()) progress = target = 0;
+    wasPortrait = isPortrait();
+    camera.fov = isPortrait() ? 44 : 40;
+    camera.updateProjectionMatrix();
+    tvParent = parent; tv = tvObj;
+    layoutObjects(); placeCamera(); focus.reframe();
+  }
+  // 데스크톱: 진행도 0..1 → 카메라가 행성 둘레를 반 바퀴(π) 돌며 반경 8.5→7.8
+  function placeCamera() {
+    if (isPortrait()) {
+      const o = orbitPose(progress, camera.aspect);
+      camera.position.set(...o.position); camera.up.set(0, 1, 0); camera.lookAt(...o.target); camera.updateMatrixWorld();
+      return;
+    }
+    const r = MathUtils.lerp(8.5, 7.8, progress), a = progress * Math.PI, shift = -0.4 * (1 - progress);
+    camera.position.set(shift + Math.sin(a) * r, 3.65, Math.cos(a) * r);
+    camera.lookAt(shift, MathUtils.lerp(2.05, 1.9, progress), 0);
+    camera.updateMatrixWorld();
+  }
+  function nudge(delta) { if (!blocked()) target = isPortrait() ? target + delta : MathUtils.clamp(target + delta, 0, 1); }
+  const canvas = renderer.domElement;
+  canvas.style.touchAction = 'none';
+  // 휠: delta를 ±140으로 클램프 후 1300(세로 1600)으로 나눠 목표 진행도에 더함
+  hero.addEventListener('wheel', (e) => {
+    if (blocked()) return;
+    e.preventDefault();
+    const d = isPortrait() && Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    nudge(MathUtils.clamp(d * (e.deltaMode === 1 ? 16 : 1), -140, 140) / (isPortrait() ? 1600 : 1300));
+  }, { passive: false });
+  hero.addEventListener('pointerdown', (e) => {
+    if (blocked() || !e.isPrimary || e.button !== 0 || (e.target !== canvas && !e.target.closest('.world-sign-hit'))) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, moved: false, axis: isPortrait() ? null : 'y' };
+  });
+  hero.addEventListener('pointermove', (e) => {
+    if (!drag || drag.id !== e.pointerId || blocked()) return;
+    if (!drag.moved) {
+      const dx = drag.startX - e.clientX, dy = drag.startY - e.clientY;
+      if (Math.hypot(dx, dy) < 6) return;
+      drag.moved = true;
+      drag.axis ||= Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+      canvas.setPointerCapture(e.pointerId);
+    }
+    swallowClickUntil = performance.now() + 300;
+    nudge((drag.axis === 'x' ? drag.x - e.clientX : drag.y - e.clientY) / (isPortrait() ? 650 : 550));
+    drag.x = e.clientX; drag.y = e.clientY;
+  });
+  hero.addEventListener('click', (e) => { if (e.detail && performance.now() < swallowClickUntil) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  const endDrag = () => { drag = null; };
+  hero.addEventListener('pointerup', endDrag); hero.addEventListener('pointercancel', endDrag); canvas.addEventListener('lostpointercapture', endDrag);
+  container.addEventListener('keydown', (e) => {
+    if (e.target !== container && e.target !== canvas) return;
+    if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault();
+    if (e.key === 'Home') target = isPortrait() ? Math.round(target) : 0;
+    else if (e.key === 'End') target = isPortrait() ? Math.floor(target) + 0.5 : 1;
+    else nudge(['ArrowDown', 'ArrowRight', 'PageDown'].includes(e.key) ? (isPortrait() ? 0.08 : 0.16) : (isPortrait() ? -0.08 : -0.16));
+  });
+  function update(now) {
+    const a = instructionScramble?.update(now), changed = welcomeScramble?.update(now) || a;
+    const dt = lastNow ? Math.min((now - lastNow) / 1000, 0.05) : 1 / 60;
+    lastNow = now;
+    if (!focus.active) progress = reduced.matches ? target : MathUtils.damp(progress, target, 5, dt); // damp λ=5
+    if (Math.abs(progress - target) < 1e-4) progress = target;
+    const tweening = focus.update(now);
+    if (!focus.active && !tweening) placeCamera();
+    const orbit = isPortrait() ? orbitPose(progress, camera.aspect) : null;
+    const rear = orbit ? orbit.rearVisible : progress > 0.72;
+    if (grassMat) grassMat.uniforms.uTime.value = reduced.matches ? 0 : now / 1000;
+    if (rear && !rearSeen && sprout) { rearSeen = true; wave(); }
+    if (!rear) rearSeen = false;
+    // Sprout 대기 모션 + 손 흔들기(2.6s, smoothstep 0–.2 in / .8–1 out)
+    const t = now / 1000, w = MathUtils.clamp((now - waveAt) / 2600, 0, 1);
+    const waveAmt = reduced.matches ? 0 : MathUtils.smoothstep(w, 0, 0.2) * (1 - MathUtils.smoothstep(w, 0.8, 1));
+    if (spine) { spine.rotation.x = reduced.matches ? 0 : Math.sin(t * 1.8) * 0.035; spine.rotation.z = reduced.matches ? 0 : Math.sin(t * 0.9) * 0.035; }
+    if (hips && hipsBase) hips.position.x = hipsBase.x + (reduced.matches ? 0 : Math.sin(t * 0.9) * 0.012);
+    if (head) head.rotation.y = reduced.matches ? 0 : Math.sin(t * 0.75) * 0.09;
+    if (leftArm && armBase) leftArm.rotation.z = armBase[0].z + (reduced.matches ? 0 : Math.sin(t * 1.8 + 0.5) * 0.07);
+    if (rightArm && armBase) rightArm.rotation.z = armBase[1].z - (reduced.matches ? 0 : Math.sin(t * 1.8 + 0.5) * 0.07) + waveAmt * (2.4 + Math.sin(t * 13) * 0.2);
+    if (waveAmt > 0 && now - lastShadow > 100) { renderer.shadowMap.needsUpdate = true; lastShadow = now; }
+    signboards.forEach(({ object, mode }) => { object.visible = mode === 'both' || (mode === 'mobile') === isPortrait(); });
+    root.updateMatrixWorld(true);
+    // 3D 위치 → 화면 좌표로 투명 버튼(히트 영역) 이동
+    hits.forEach(({ mesh, button, mode, rear: needsRear }) => {
+      mesh.getWorldPosition(tmp); tmp.project(camera);
+      button.hidden = (needsRear ? !rear : orbit ? !orbit.frontVisible : progress > 0.42) || (mode !== 'both' && (mode === 'mobile') !== isPortrait()) || tmp.z > 1 || tmp.z < -1;
+      button.style.left = `${(tmp.x * 0.5 + 0.5) * viewW}px`;
+      button.style.top = `${(-tmp.y * 0.5 + 0.5) * viewH}px`;
+    });
+    sproutMsg.hidden = !rear || !sprout;
+    if (!sproutMsg.hidden) {
+      sproutMsg.title = 'Tap Sprout to say hello';
+      sprout.getWorldPosition(tmp); tmp.y += 2.6; tmp.project(camera);
+      sproutMsg.style.left = `${MathUtils.clamp((tmp.x * 0.5 + 0.5) * viewW, 126, viewW - 126)}px`;
+      sproutMsg.style.top = `${MathUtils.clamp((-tmp.y * 0.5 + 0.5) * viewH, 80, viewH - 200)}px`;
+    }
+    hint.textContent = isPortrait() ? 'DRAG LEFT / RIGHT TO EXPLORE · 360°' : progress > 0.65 ? 'SCROLL BACK TO RETURN ↑' : 'SCROLL TO MEET SPROUT ↓';
+    window.__worldState = { progress: +progress.toFixed(4), target: +target.toFixed(4), rear, hint: hint.textContent }; // 검증용 상태 로그
+    return tweening || changed || !reduced.matches || progress !== target;
+  }
+  return { ready, sproutReady, layout, update, root, startWelcome, isTvHovered: focus.hit };
+}
+
+/* =====================================================================
+   5-12. 헤딩 fold 효과 — 10초마다 DEVELOPER ↔ DESIGNER
+   언폴드 650ms/45ms 간격 (.16,1,.3,1), 접기 280ms/18ms 간격 (.5,0,1,.4)
+   ===================================================================== */
+function createHeadingEffects(hero) {
+  const creative = hero.querySelector('.heading-word--creative'), second = hero.querySelector('.heading-word--developer'), h1 = hero.querySelector('.portfolio-heading');
+  const reduced = reducedMotion(), words = ['ENGINEER', 'AI MAKER'];
+  let index = 0, started = false, running = [];
+  const paused = () => document.hidden || document.body.dataset.portfolioMode !== 'creative' || document.body.classList.contains('is-gallery-open') || document.body.classList.contains('is-cv-open');
+  hero.classList.add('has-heading-effects');
+  function build(el, text, stretch = false) {
+    el.replaceChildren();
+    const label = document.createElement('span');
+    if (stretch) label.className = 'heading-fold-label';
+    for (const ch of text) {
+      const seg = document.createElement('span'); seg.className = 'heading-fold-segment';
+      const piece = document.createElement('span'); piece.className = 'heading-fold-piece';
+      const glyph = document.createElement('span'); glyph.textContent = ch;
+      if (stretch) glyph.className = 'heading-fold-glyph';
+      piece.appendChild(glyph); seg.appendChild(piece); label.appendChild(seg);
+    }
+    el.appendChild(label);
+    if (stretch) fit();
+  }
+  // DEVELOPER/DESIGNER 를 94vw 폭에 맞게 scaleX
+  function fit() {
+    const label = second.querySelector('.heading-fold-label');
+    if (label) label.style.transform = `scaleX(${second.clientWidth / Math.max(1, label.offsetWidth)})`;
+  }
+  function fold(el, closing = false) {
+    el.classList.add('is-unfolded');
+    const pieces = [...el.querySelectorAll('.heading-fold-piece')];
+    const open = { transform: 'rotateX(0deg)', opacity: 1, filter: 'brightness(1)' };
+    const shut = { transform: 'rotateX(-92deg)', opacity: 0, filter: 'brightness(.55)' };
+    const anims = pieces.map((p, i) => p.animate(closing ? [open, shut] : [shut, open], {
+      duration: reduced.matches ? 1 : closing ? 280 : 650,
+      delay: reduced.matches ? 0 : i * (closing ? 18 : 45),
+      easing: closing ? 'cubic-bezier(.5,0,1,.4)' : 'cubic-bezier(.16,1,.3,1)',
+      fill: 'both',
+    }));
+    running.push(...anims);
+    return Promise.all(anims.map((a) => a.finished.catch(() => {})));
+  }
+  async function cycle() {
+    setTimeout(cycle, 10000);
+    if (paused()) return;
+    running.forEach((a) => a.cancel()); running = [];
+    await fold(second, true);
+    running.forEach((a) => a.cancel()); running = [];
+    index = (index + 1) % words.length;
+    build(second, words[index], true);
+    h1.setAttribute('aria-label', `Quality ${words[index].toLowerCase()}`);
+    fold(second); fit();
+  }
+  window.addEventListener('resize', fit);
+  document.fonts?.ready.then(fit);
+  document.fonts?.addEventListener('loadingdone', fit);
+  build(creative, 'QUALITY');
+  build(second, words[0], true);
+  return { start() { if (started) return; started = true; fold(creative); fold(second); fit(); setTimeout(cycle, 10000); } };
+}
+
+/* TV 노란 부분을 레트로 그린(#3e8858)으로 치환 */
+function recolorTv(obj) {
+  obj.rotation.y += Math.PI / 2;
+  obj.traverse((m) => {
+    if (!m.isMesh) return;
+    m.material = m.material.clone();
+    m.material.onBeforeCompile = (shader) => {
+      shader.uniforms.retroGreen = { value: new Color('#3e8858') };
+      shader.fragmentShader = 'uniform vec3 retroGreen;\n' + shader.fragmentShader;
+      shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
+        #include <map_fragment>
+        float yellow = smoothstep(.01, .05, diffuseColor.r - diffuseColor.b)
+          * smoothstep(.008, .04, diffuseColor.g - diffuseColor.b)
+          * smoothstep(-.01, .02, diffuseColor.r - diffuseColor.g);
+        float shade = max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b));
+        diffuseColor.rgb = mix(diffuseColor.rgb, retroGreen * shade / .6, yellow);
+      `);
+    };
+    m.material.customProgramCacheKey = () => 'retro-tv-green-v1';
+  });
+}
+/* TV 유리면 삼각형을 UV 범위(0.35–0.56, 0.23–0.42)로 찾아 화면 지오메트리 생성 */
+function buildScreenGeometry(tvObj, parent) {
+  tvObj.updateWorldMatrix(true, true);
+  const verts = [], v = new Vector3(), toParent = parent.matrixWorld.clone().invert();
+  tvObj.traverse((m) => {
+    if (!m.isMesh) return;
+    const geo = m.geometry, uv = geo.attributes.uv, idx = geo.index;
+    if (!uv || !idx) return;
+    const mat = toParent.clone().multiply(m.matrixWorld), box = new Box3();
+    for (let i = 0; i < idx.count; i += 3) {
+      const tri = [idx.getX(i), idx.getX(i + 1), idx.getX(i + 2)];
+      const u = tri.reduce((s, k) => s + uv.getX(k), 0) / 3, w = tri.reduce((s, k) => s + uv.getY(k), 0) / 3;
+      if (u <= 0.35 || u >= 0.56 || w <= 0.23 || w >= 0.42) continue;
+      tri.forEach((k) => box.expandByPoint(v.fromBufferAttribute(geo.attributes.position, k)));
+    }
+    if (box.isEmpty()) return;
+    box.expandByScalar(0.001);
+    for (let i = 0; i < idx.count; i += 3) {
+      const tri = [idx.getX(i), idx.getX(i + 1), idx.getX(i + 2)];
+      if (tri.every((k) => box.containsPoint(v.fromBufferAttribute(geo.attributes.position, k))))
+        for (const k of tri) { v.fromBufferAttribute(geo.attributes.position, k).applyMatrix4(mat); verts.push(v.x, v.y, v.z); }
+    }
+  });
+  if (!verts.length) throw new Error('The retro TV glass could not be identified.');
+  let maxX = -Infinity;
+  for (let i = 0; i < verts.length; i += 3) maxX = Math.max(maxX, verts[i]);
+  for (let i = 0; i < verts.length; i += 3) verts[i] = maxX + 1e-4;
+  const geo = new BufferGeometry();
+  geo.setAttribute('position', new Float32BufferAttribute(verts, 3));
+  geo.computeBoundingBox();
+  const b = geo.boundingBox, size = b.getSize(new Vector3()), uvs = [];
+  for (let i = 0; i < verts.length; i += 3) uvs.push((b.max.z - verts[i + 2]) / size.z, (verts[i + 1] - b.min.y) / size.y);
+  geo.setAttribute('uv', new Float32BufferAttribute(uvs, 2));
+  geo.computeVertexNormals(); geo.computeBoundingSphere();
+  return geo;
+}
+
+/* =====================================================================
+   5-13. 메인: 로더 · 씬 · 조명 · HDR · 새 · TV · 렌더 루프
+   ===================================================================== */
+const container = document.querySelector('#threejs-container');
+const loaderEl = document.querySelector('#site-loader');
+const counterEl = document.querySelector('#loader-counter');
+const loaderStatus = document.querySelector('#loader-status');
+const hero = document.querySelector('.hero');
+const heading = createHeadingEffects(hero);
+const backdrop = document.querySelector('.environment-backdrop');
+const pedestal = document.querySelector('.pedestal-copy');
+function isSoftwareRenderer() {
+  const c = document.createElement('canvas'), gl = c.getContext('webgl2') || c.getContext('webgl');
+  const ext = gl?.getExtension('WEBGL_debug_renderer_info'), name = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : '';
+  gl?.getExtension('WEBGL_lose_context')?.loseContext();
+  return /basic render driver|swiftshader|llvmpipe/i.test(name);
+}
+const lowPower = isSoftwareRenderer();
+const SCREEN_INTERVAL = lowPower ? 100 : 33;
+const pixelRatio = () => Math.max(0.65, Math.min(window.devicePixelRatio, 1) * (lowPower ? 0.52 : 1));
+
+// 로더 카운터: 18ms당 1%로 90까지 → 자산 준비 후(최소 1600ms) 700ms easeOutCubic 으로 100
+const loaderStart = performance.now();
+let finishAt = null, shownValue = -1, loaderDone = false, preloadAll = null;
+function tickLoader(now) {
+  if (loaderDone) return;
+  let n = Math.min(90, Math.floor((now - loaderStart) / 18));
+  if (finishAt !== null && now >= finishAt) { const e = 1 - (1 - Math.min((now - finishAt) / 700, 1)) ** 3; n = Math.round(90 + e * 10); }
+  if (n !== shownValue) { counterEl.textContent = n; shownValue = n; if (n % 10 === 0) loaderStatus.textContent = `Loading ${n} percent`; }
+  if (n === 100) {
+    loaderDone = true;
+    setTimeout(() => {
+      loaderEl.classList.add('is-complete'); // opacity .7s cubic-bezier(.65,0,.35,1)
+      setTimeout(() => {
+        loaderEl.remove();
+        hero.classList.add('is-entering');
+        heading.start(); world.startWelcome(); startBirds(); initMusic();
+        window.dispatchEvent(new Event('portfolio:creative-ready'));
+        dirty = true;
+        container.focus({ preventScroll: true });
+      }, 700);
+    }, 250);
+    return;
+  }
+  requestAnimationFrame(tickLoader);
+}
+function finishLoading() {
+  preloadAll ??= Promise.allSettled([preloadDesigns(), preloadProjects()]);
+  finishAt = Math.max(performance.now(), loaderStart + 1600);
+}
+requestAnimationFrame(tickLoader);
+
+const scene = new Scene();
+scene.background = null;
+scene.fog = new Fog(0xf0efeb, 45, 120);
+const camera = new PerspectiveCamera(30, 1, 0.1, 180);
+const renderer = new WebGLRenderer({ antialias: !lowPower, alpha: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(pixelRatio());
+const initial = viewSize();
+renderer.setSize(initial.width, initial.height);
+renderer.setClearColor(0xf0efeb, 0);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = lowPower ? PCFShadowMap : PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = false;
+renderer.shadowMap.needsUpdate = true;
+renderer.outputColorSpace = SRGBColorSpace;
+renderer.toneMapping = ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.92;
+container.appendChild(renderer.domElement);
+
+// 배경 HDR을 한 번 렌더해 JPEG(품질 .88)로 뽑아 CSS 배경에 깐다 → 30s wind 애니메이션
+const pmrem = new PMREMGenerator(renderer);
+pmrem.compileEquirectangularShader();
+const backdropScene = new Scene();
+let bgTexture = null, bgPath = null, bgToken = 0, resizeBgTimer = null;
+function paintBackdrop() {
+  if (!bgTexture) return;
+  const portrait = camera.aspect < 0.8, ar = bgTexture.image.width / bgTexture.image.height;
+  const rx = portrait ? Math.min(1, camera.aspect / ar) : 1, ry = portrait ? Math.min(1, ar / camera.aspect) : 1;
+  bgTexture.repeat.set(rx, ry); bgTexture.offset.set((1 - rx) / 2, (1 - ry) / 2);
+  backdropScene.background = bgTexture;
+  renderer.render(backdropScene, camera);
+  backdrop.style.backgroundImage = `url(${renderer.domElement.toDataURL('image/jpeg', 0.88)})`;
+  dirty = true;
+}
+function schedulePaintBackdrop() { if (!bgTexture) return; clearTimeout(resizeBgTimer); resizeBgTimer = setTimeout(paintBackdrop, 150); }
+function loadBackdrop() {
+  const { width, height } = viewSize(), path = width / height < 0.8 ? '/bg-mobile.hdr' : '/bg.hdr';
+  if (path === bgPath) return;
+  bgPath = path;
+  const token = ++bgToken;
+  new HDRLoader().load(asset(path), (tex) => {
+    if (token !== bgToken) { tex.dispose(); return; }
+    const old = bgTexture; bgTexture = tex; paintBackdrop(); old?.dispose();
+  }, undefined, (e) => { if (token === bgToken) { bgPath = null; console.error('Unable to load the HDR background.', e); } });
+}
+loadBackdrop();
+let envTexture = null;
+new HDRLoader().load(asset('/env.hdr'), (tex) => {
+  tex.mapping = EquirectangularReflectionMapping;
+  envTexture = pmrem.fromEquirectangular(tex).texture;
+  scene.environment = envTexture; scene.background = null; scene.environmentIntensity = 0;
+  tex.dispose(); pmrem.dispose(); dirty = true;
+}, undefined, (e) => { pmrem.dispose(); console.error('Unable to load the HDR lighting environment.', e); });
+
+scene.add(new AmbientLight(0xe2edf3, 1.05));
+const sun = new DirectionalLight(0xfff1d8, 2.1);
+sun.position.set(4, 10, 1);
+sun.castShadow = true;
+sun.shadow.mapSize.setScalar(lowPower ? 512 : 1024);
+Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 10, bottom: -5, near: 0.5, far: 35 });
+sun.shadow.bias = -15e-5; sun.shadow.normalBias = 0.025; sun.shadow.radius = 2;
+scene.add(sun);
+const fill = new DirectionalLight(0xdce8ff, 0);
+fill.position.set(7, 7, 5);
+scene.add(fill);
+
+// 화면 공간에 고정된 새 6마리 (속도·위상·비율 원본 값)
+const birdMaterial = new MeshBasicMaterial({ color: 0x090909, opacity: 0.68, transparent: true, side: DoubleSide, depthWrite: false });
+const BIRD_PATHS = [
+  { speed: 0.021, phase: 0.08, scale: 0.11 }, { speed: 0.018, phase: 1.16, scale: 0.095 }, { speed: 0.024, phase: 1.72, scale: 0.085 },
+  { speed: 0.026, phase: 0.52, scale: 0.1 }, { speed: 0.023, phase: 1.34, scale: 0.095 }, { speed: 0.019, phase: 0.24, scale: 0.078 },
+];
+const BIRD_SCREEN = [{ minX: 0.58, maxX: 0.94, y: 0.07 }, { minX: 0.52, maxX: 0.91, y: 0.12 }, { minX: 0.08, maxX: 0.92, y: 0.165 }, { minX: 0.07, maxX: 0.93, y: 0.39 }, { minX: 0.12, maxX: 0.89, y: 0.355 }, { minX: 0.64, maxX: 0.94, y: 0.435 }];
+const birdTmp = new Vector3();
+const birds = BIRD_PATHS.map((path) => { const g = new Group(); g.renderOrder = -1; g.userData = { path, wing1: null, wing2: null }; g.scale.setScalar(path.scale); scene.add(g); return g; });
+new GLTFLoader().load(asset('/wings-bird.gltf'), ({ scene: s }) => {
+  const body = s.getObjectByName('body'), w1 = s.getObjectByName('wing1'), w2 = s.getObjectByName('wing2');
+  if (!body?.isMesh || !w1?.isMesh || !w2?.isMesh) { console.error('Unable to find the Wings bird body and wing meshes.'); return; }
+  birds.forEach((b) => {
+    const m0 = new Mesh(body.geometry, birdMaterial), m1 = new Mesh(w1.geometry, birdMaterial), m2 = new Mesh(w2.geometry, birdMaterial);
+    m1.position.set(0, -0.2, 0); m2.position.set(0, -0.2, 0);
+    b.add(m0, m1, m2); b.userData.wing1 = m1; b.userData.wing2 = m2;
+  });
+  dirty = true;
+}, undefined, (e) => console.error('Unable to load the Wings bird model.', e));
+function updateBirds(now) {
+  const portrait = camera.aspect < 0.8;
+  if (motionReduced.matches && !portrait) return false;
+  if (motionReduced.matches) now = 0;
+  birds.forEach((b, i) => {
+    const { path, wing1, wing2 } = b.userData;
+    const cyc = (now * 1e-4 * path.speed * 60 + path.phase) % 2, forward = cyc < 1, t = forward ? cyc : 2 - cyc;
+    const s = BIRD_SCREEN[i], x = MathUtils.lerp(s.minX, s.maxX, t), y = s.y + Math.sin(now * 8e-4 + path.phase * 5) * 0.012;
+    birdTmp.set(x * 2 - 1, 1 - y * 2, 0.5).unproject(camera);
+    b.position.copy(camera.position).add(birdTmp.sub(camera.position).normalize().multiplyScalar(25));
+    b.scale.setScalar(path.scale * 0.8);
+    b.quaternion.copy(camera.quaternion);
+    b.rotateY(forward ? -1.18 : 1.18);
+    const flap = Math.sin(now * 0.014 + path.phase * 6.28);
+    if (wing1 && wing2) { wing1.rotation.z = flap; wing2.rotation.z = -flap; }
+  });
+  return !motionReduced.matches;
+}
+
+const parallaxGroup = new Group(); parallaxGroup.name = 'heroParallaxGroup'; scene.add(parallaxGroup);
+const tvGroup = new Group(); tvGroup.name = 'tvGroup'; parallaxGroup.add(tvGroup);
+// 참고: 원본의 흰 받침대(whitePlatform)는 레이아웃 시 항상 visible=false 이므로 생략
+let dirty = true, lastScreenPaint = 0;
+const motionReduced = reducedMotion();
+
+function viewSize() {
+  const w = window.innerWidth, h = window.innerHeight, portrait = window.matchMedia('(max-aspect-ratio: 4 / 5)').matches;
+  const vh = window.visualViewport?.height || document.documentElement.clientHeight || h;
+  return { width: w, height: portrait ? Math.round(vh) : h };
+}
+function relayout() {
+  const { width, height } = viewSize();
+  world.layout(tvGroup, parallaxGroup);
+  renderer.setPixelRatio(pixelRatio());
+  renderer.setSize(width, height);
+  loadBackdrop(); schedulePaintBackdrop();
+  renderer.shadowMap.needsUpdate = true; dirty = true;
+}
+
+const draco = new DRACOLoader();
+draco.setDecoderPath(asset('/draco/'));
+const gltf = new GLTFLoader();
+gltf.setDRACOLoader(draco);
+let menu;
+const world = createWorld({ scene, camera, renderer, loader: gltf, container, hero, onDesigns: openDesigns, onProjects: openProjects, onContact: () => menu.openContact() });
+
+/* ---- TV 화면 캔버스 (원본 상태기계: VIDEO → WELCOME → MY DESIGNS → MY PROJECTS) ----
+   원본은 캔버스 클릭/키 핸들러가 `if (world) return` 으로 막혀 있어 실제로는 VIDEO 화면만 보입니다.
+   동일하게 재현합니다. */
+const SCREENS = [
+  { id: 'VIDEO' },
+  { id: 'WELCOME', body: '안녕하세요, 조재휴입니다. 나의 아이디어로 AI를 활용해 제작,활용하기.', labels: ['SYS / ONLINE', '01 / 03'] },
+  { id: 'MY ACTIVITIES', body: '창업스토리 PT 장려상, 댄스동아리 CDC 3위, 봉사활동.', primaryCta: 'SEE MY ACTIVITIES', action: 'designs', labels: ['ARCHIVE / ACTIVITY', '02 / 03'] },
+  { id: 'MY PROJECTS', body: 'AI 타로카드를 비롯한 프로젝트를 둘러보세요.', primaryCta: 'SEE MY PROJECTS', action: 'projects', labels: ['SELECTED / WORK', '03 / 03'] },
+];
+const PANEL = Object.freeze({ x: 65, y: 41, width: 827, height: 727, radius: 74 });
+const SCREEN_SCALE = lowPower ? 0.375 : 0.625;
+const screenRay = new Raycaster(), screenNdc = new Vector2();
+let screenCanvas = null, sctx = null, screenTex = null, screenMesh = null, screenIndex = 0, typeStart = performance.now(), typed = true, transition = null, videoDone = false;
+// TV 화면: 대표 프로젝트 AI 타로카드 캡처를 보여 준다 (레퍼런스의 영상 자리)
+const tvImage = new Image();
+tvImage.decoding = 'async';
+tvImage.onload = () => { dirty = true; };
+tvImage.src = 'images/ai-tarot.jpg';
+const video = { paused: true, currentTime: 0, play: () => Promise.resolve(), pause() {} }; // 원본 상태기계 호환용
+function glowText(text, x, y, font, align = 'left', alpha = 1) {
+  sctx.save(); sctx.globalAlpha = alpha; sctx.fillStyle = '#f5f3e8'; sctx.font = font; sctx.textAlign = align; sctx.textBaseline = 'alphabetic';
+  sctx.shadowColor = 'rgba(226, 255, 220, 0.42)'; sctx.shadowBlur = 14; sctx.fillText(text, x, y); sctx.restore();
+}
+function wrapText(text, x, y, maxW, lineH, alpha = 1, font = '600 38px "Arial Narrow", Arial, sans-serif') {
+  let line = '', yy = y;
+  text.split(' ').forEach((w) => {
+    const next = line ? `${line} ${w}` : w;
+    if (sctx.measureText(next).width > maxW && line) { glowText(line, x, yy, font, 'left', alpha); line = w; yy += lineH; } else line = next;
+  });
+  if (line) glowText(line, x, yy, font, 'left', alpha);
+}
+function drawVideo(alpha) {
+  if (!tvImage.complete || !tvImage.naturalWidth || alpha <= 0) return;
+  // 1024×768 화면에 세로 캡처를 contain 으로 배치, 바탕은 원본 영상 바탕색
+  const s = Math.min(1024 / tvImage.naturalWidth, 768 / tvImage.naturalHeight), w = tvImage.naturalWidth * s, h = tvImage.naturalHeight * s;
+  sctx.save(); sctx.globalAlpha = alpha; sctx.fillStyle = '#f2f2f4'; sctx.fillRect(0, 0, 1024, 768);
+  sctx.drawImage(tvImage, (1024 - w) / 2, (768 - h) / 2, w, h); sctx.restore();
+}
+function transitionAlpha(now) {
+  if (!transition) return 1;
+  const e = now - transition.startedAt;
+  if (e < 130) return 1 - e / 130;
+  if (!transition.switched) { screenIndex = transition.nextIndex; typeStart = now; typed = screenIndex === 0; transition.switched = true; container.setAttribute('aria-label', `Interactive retro television portfolio: ${SCREENS[screenIndex].id}`); }
+  if (e < 300) return (e - 130) / 170;
+  if (transition.fromIndex === 0 && transition.nextIndex === 1) { videoDone = true; video.pause(); }
+  transition = null; return 1;
+}
+function paintScreen(now) {
+  if (!sctx || !screenTex) return;
+  const tr = transition, alpha = transitionAlpha(now), s = SCREENS[screenIndex];
+  sctx.save(); sctx.setTransform(1, 0, 0, 1, 0, 0); sctx.clearRect(0, 0, screenCanvas.width, screenCanvas.height); sctx.restore();
+  sctx.save();
+  if (!videoDone && (screenIndex === 0 || tr?.fromIndex === 0 || tr?.nextIndex === 0)) {
+    const k = tr ? Math.min(1, Math.max(0, (now - tr.startedAt) / 300)) : 0;
+    drawVideo(tr ? (tr.nextIndex === 0 ? k : 1 - k) : 1);
+  }
+  if (screenIndex === 0) { typed = true; sctx.restore(); screenTex.needsUpdate = true; return; }
+  sctx.beginPath(); sctx.roundRect(PANEL.x, PANEL.y, PANEL.width, PANEL.height, PANEL.radius); sctx.clip();
+  sctx.save(); sctx.globalAlpha = 0.06 * alpha; sctx.fillStyle = '#eef5e8';
+  for (let y = PANEL.y + 12; y < PANEL.y + PANEL.height; y += 18) sctx.fillRect(PANEL.x, y, PANEL.width, 2);
+  sctx.restore();
+  const L = PANEL.x + 38, R = PANEL.x + PANEL.width - 38, C = PANEL.x + PANEL.width / 2;
+  glowText(s.labels[0], L, PANEL.y + 44, '400 28px "Bebas Neue", sans-serif', 'left', 0.58 * alpha);
+  glowText(s.labels[1], R, PANEL.y + 44, '400 28px "Bebas Neue", sans-serif', 'right', 0.58 * alpha);
+  const since = Math.max(0, now - typeStart), perChar = 42, chars = Math.min(s.body.length, Math.floor(since / perChar));
+  typed = since >= s.body.length * perChar;
+  glowText(s.id, L, PANEL.y + 134, '400 78px "Bebas Neue", sans-serif', 'left', alpha);
+  const bodyFont = `600 ${s.id === 'WELCOME' ? 42 : 38}px "Arial Narrow", Arial, sans-serif`;
+  sctx.font = bodyFont;
+  wrapText(s.body.slice(0, chars), L, PANEL.y + 225, PANEL.width - 76, s.id === 'WELCOME' ? 54 : 50, alpha, bodyFont);
+  if (s.primaryCta) {
+    const f = '700 42px "Arial Narrow", Arial, sans-serif'; sctx.font = f;
+    const w = sctx.measureText(s.primaryCta).width, a = (typed ? 1 : 0.3) * alpha;
+    glowText(s.primaryCta, C, PANEL.y + 515, f, 'center', a);
+    sctx.save(); sctx.globalAlpha = a; sctx.fillStyle = '#f5f3e8'; sctx.fillRect(C - w / 2, PANEL.y + 515 + 11, w, 3); sctx.restore();
+  }
+  glowText('← PREVIOUS', L, PANEL.y + PANEL.height - 43, '400 34px "Bebas Neue", sans-serif', 'left', 0.88 * alpha);
+  if (screenIndex < SCREENS.length - 1) glowText('NEXT →', R, PANEL.y + PANEL.height - 43, '400 38px "Bebas Neue", sans-serif', 'right', (typed ? 1 : 0.25) * alpha);
+  sctx.restore();
+  screenTex.needsUpdate = true;
+}
+function createScreen(tvObj) {
+  const geo = buildScreenGeometry(tvObj, tvGroup);
+  screenCanvas = document.createElement('canvas');
+  screenCanvas.width = Math.round(1024 * SCREEN_SCALE); screenCanvas.height = Math.round(768 * SCREEN_SCALE);
+  sctx = screenCanvas.getContext('2d'); sctx.scale(SCREEN_SCALE, SCREEN_SCALE);
+  screenTex = new CanvasTexture(screenCanvas);
+  screenTex.colorSpace = SRGBColorSpace; screenTex.minFilter = LinearFilter; screenTex.magFilter = LinearFilter; screenTex.generateMipmaps = false;
+  screenTex.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), lowPower ? 2 : 8);
+  screenMesh = new Mesh(geo, new MeshBasicMaterial({ map: screenTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, toneMapped: false, side: DoubleSide }));
+  screenMesh.name = 'screenInterface'; screenMesh.renderOrder = 2;
+  tvGroup.add(screenMesh);
+  paintScreen(performance.now());
+}
+function screenPoint(e) {
+  if (!screenMesh) return null;
+  const b = renderer.domElement.getBoundingClientRect();
+  screenNdc.x = (e.clientX - b.left) / b.width * 2 - 1; screenNdc.y = -((e.clientY - b.top) / b.height) * 2 + 1;
+  screenRay.setFromCamera(screenNdc, camera);
+  const hit = screenRay.intersectObject(screenMesh, false)[0];
+  return hit?.uv ? { x: hit.uv.x * screenCanvas.width / SCREEN_SCALE, y: (1 - hit.uv.y) * screenCanvas.height / SCREEN_SCALE } : null;
+}
+function screenAction(p) {
+  if (!p || transition || screenIndex === 0) return null;
+  const s = SCREENS[screenIndex], C = PANEL.x + PANEL.width / 2, ctaY = PANEL.y + 515, navTop = PANEL.y + PANEL.height - 135, navBottom = PANEL.y + PANEL.height;
+  if ((s.action === 'designs' || s.action === 'projects') && typed && p.x >= C - 260 && p.x <= C + 260 && p.y >= ctaY - 65 && p.y <= ctaY + 35) return s.action;
+  if (p.y < navTop || p.y > navBottom) return null;
+  if (p.x >= PANEL.x && p.x <= C - 40) return 'previous';
+  return p.x >= C + 40 && p.x <= PANEL.x + PANEL.width && typed && screenIndex < SCREENS.length - 1 ? 'next' : null;
+}
+function goToScreen(i) {
+  if (transition || i < 0 || i >= SCREENS.length || (i > screenIndex && screenIndex > 0 && !typed)) return;
+  if (i === 0) { videoDone = false; video.currentTime = 0; video.play().catch(() => {}); pedestal.classList.remove('is-hidden'); }
+  transition = { fromIndex: screenIndex, nextIndex: i, startedAt: performance.now(), switched: false };
+  dirty = true;
+}
+function startScreens() { if (screenIndex !== 0 || transition) return; pedestal.classList.add('is-hidden'); goToScreen(1); }
+pedestal.addEventListener('click', startScreens);
+renderer.domElement.addEventListener('pointermove', (e) => {
+  renderer.domElement.style.cursor = screenAction(screenPoint(e)) || world.isTvHovered(e) ? 'pointer' : 'default';
+});
+renderer.domElement.addEventListener('pointerleave', () => { renderer.domElement.style.cursor = 'default'; });
+renderer.domElement.addEventListener('click', (e) => {
+  if (world) return; // 원본과 동일: 월드가 있으면 TV 화면 슬라이드 조작은 비활성
+  const a = screenAction(screenPoint(e));
+  a === 'next' ? goToScreen(screenIndex + 1) : a === 'previous' ? goToScreen(screenIndex - 1) : a === 'designs' ? openDesigns() : a === 'projects' && openProjects();
+});
+menu = createGlassMenu({ onDesigns: openDesigns, onProjects: openProjects });
+
+gltf.load(asset('/models/retro-tv.glb'), (g) => {
+  const tvObj = g.scene;
+  recolorTv(tvObj);
+  tvObj.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = false; } });
+  tvObj.updateMatrixWorld(true);
+  const size = new Box3().setFromObject(tvObj).getSize(new Vector3());
+  tvObj.scale.multiplyScalar(1 / size.y);
+  tvObj.updateMatrixWorld(true);
+  const box = new Box3().setFromObject(tvObj), c = box.getCenter(new Vector3());
+  tvObj.position.x -= c.x; tvObj.position.y -= box.min.y; tvObj.position.z -= c.z;
+  tvGroup.add(tvObj);
+  relayout();
+  document.fonts.load('400 184px "Bebas Neue"').finally(() => {
+    createScreen(tvObj);
+    world.ready.then(() => { finishLoading(); dirty = true; }).catch((e) => {
+      console.error('Unable to prepare the spherical portfolio.', e);
+      loaderStatus.textContent = 'Some scene assets could not load. The navigation menu and CV remain available.';
+      finishLoading();
+    });
+  });
+  world.sproutReady.finally(() => draco.dispose()).catch(() => {});
+}, undefined, (e) => { console.error('Unable to load the retro TV model.', e); finishLoading(); });
+
+function frame(now) {
+  if (document.hidden || document.body.dataset.portfolioMode !== 'creative' || document.body.classList.contains('is-cv-open') || document.body.classList.contains('is-gallery-open')) return;
+  const worldMoved = world.update(now), birdsMoved = updateBirds(now);
+  if ((transition || !typed || (!videoDone && screenIndex === 0 && !video.paused) || dirty) && now - lastScreenPaint >= SCREEN_INTERVAL) { paintScreen(now); lastScreenPaint = now; dirty = true; }
+  if (birdsMoved || worldMoved || dirty) { renderer.render(scene, camera); dirty = false; }
+}
+function onResize() { if (document.body.dataset.portfolioMode === 'creative' && !document.body.classList.contains('is-gallery-open')) relayout(); }
+window.addEventListener('resize', onResize);
+window.visualViewport?.addEventListener('resize', onResize);
+relayout();
+renderer.setAnimationLoop(frame);
+window.addEventListener('portfolio:modechange', () => {
+  if (document.body.dataset.portfolioMode !== 'creative') video.pause();
+  else if (!videoDone && screenIndex === 0) video.play().catch(() => {});
+});
+window.__creative = { THREE, renderer, scene, camera, world }; // 검증용 핸들
+}
+
+</script>
+</body>
+</html>
